@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="et" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 Tehnika- ja Eksamikeskus | 2027 Tech &amp; Exam Command Center</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #f43f8e;
+      --accent-2: #38bdf8;
+      --accent-3: #8b5cf6;
+      --bg-base: #090d14;
+      --bg-surface: color-mix(in srgb, var(--bg-base) 80%, color-mix(in srgb, white 12%, var(--accent-3) 8%));
+      --bg-card-bottom: color-mix(in srgb, var(--bg-base) 90%, color-mix(in srgb, white 7%, var(--accent-2) 5%));
+      --bg-inner: color-mix(in srgb, var(--bg-base) 88%, black 12%);
+      --border-card: color-mix(in srgb, var(--bg-base) 68%, color-mix(in srgb, white 22%, var(--accent-2) 12%));
+      --text-primary: #f1f5f9;
+      --text-muted: #94a3b8;
+    }
+
+    body.light-theme {
+      --bg-surface: color-mix(in srgb, var(--bg-base) 32%, white 68%);
+      --bg-card-bottom: color-mix(in srgb, var(--bg-base) 56%, white 44%);
+      --bg-inner: color-mix(in srgb, var(--bg-base) 74%, white 26%);
+      --border-card: color-mix(in srgb, var(--bg-base) 74%, color-mix(in srgb, black 18%, var(--accent-2) 10%));
+      --text-primary: #0f172a;
+      --text-muted: #475569;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+      position: relative;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .ambient-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.42;
+    }
+
+    .ambient-grid {
+      background-image:
+        linear-gradient(to right, color-mix(in srgb, var(--accent-2) 10%, transparent) 1px, transparent 1px),
+        linear-gradient(to bottom, color-mix(in srgb, var(--accent-2) 10%, transparent) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    .ambient-dots {
+      background-image: radial-gradient(color-mix(in srgb, var(--accent) 22%, transparent) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .ambient-aurora {
+      background:
+        radial-gradient(circle at 12% 10%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 45%),
+        radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 45%),
+        radial-gradient(circle at 50% 90%, color-mix(in srgb, var(--accent-3) 16%, transparent), transparent 50%);
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+    }
+
+    .theme-accent-text { color: var(--accent); }
+    .theme-accent2-text { color: var(--accent-2); }
+    .theme-accent3-text { color: var(--accent-3); }
+    .text-muted-dyn { color: var(--text-muted); }
+
+    .theme-accent-bg-soft {
+      background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+      border-color: color-mix(in srgb, var(--accent) 38%, transparent);
+    }
+    .theme-accent2-bg-soft {
+      background-color: color-mix(in srgb, var(--accent-2) 15%, transparent);
+      border-color: color-mix(in srgb, var(--accent-2) 35%, transparent);
+    }
+    .theme-accent3-bg-soft {
+      background-color: color-mix(in srgb, var(--accent-3) 16%, transparent);
+      border-color: color-mix(in srgb, var(--accent-3) 38%, transparent);
+    }
+    .theme-gradient-btn {
+      background-image: linear-gradient(135deg, var(--accent), var(--accent-3));
+    }
+    .theme-progress-bar {
+      background-image: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+    }
+
+    .glass-card {
+      background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-card-bottom) 100%);
+      border: 1px solid var(--border-card);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, 0.42);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .glass-card:hover {
+      border-color: color-mix(in srgb, var(--accent-2) 48%, var(--border-card));
+    }
+
+    .theme-inner-box {
+      background-color: var(--bg-inner);
+      border: 1px solid var(--border-card);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-header-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-card);
+      color: var(--text-primary);
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .theme-header-btn:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border-card));
+    }
+
+    .current-month-ring {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 12px 28px -10px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    body.light-theme .glass-card h1,
+    body.light-theme .glass-card h2,
+    body.light-theme .glass-card h3,
+    body.light-theme .glass-card h4,
+    body.light-theme .glass-card .heading-dyn,
+    body.light-theme .heading-dyn {
+      color: #0f172a;
+    }
+    body.light-theme .glass-card .body-dyn,
+    body.light-theme .body-dyn {
+      color: #1e293b;
+    }
+    body.light-theme input,
+    body.light-theme select {
+      color: #0f172a !important;
+      background-color: var(--bg-inner) !important;
+      border-color: var(--border-card) !important;
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      width: 1.15rem;
+      height: 1.15rem;
+      border: 1.5px solid #64748b;
+      border-radius: 0.35rem;
+      background-color: var(--bg-base);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+    .custom-checkbox:checked {
+      background-color: var(--accent);
+      border-color: var(--accent);
+    }
+    .custom-checkbox:checked::after {
+      content: '✓';
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: #334155;
+      height: 6px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      border: 2px solid var(--bg-base);
+      box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="ambient-bg-layer" class="ambient-overlay ambient-aurora"></div>
+
+  <div class="app-shell">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-40 border-b border-slate-700/60 backdrop-blur-md" style="background-color: color-mix(in srgb, var(--bg-base) 92%, transparent);">
+      <div class="w-full px-3 sm:px-6 py-3">
+        <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+              <span id="badge-profile" class="px-2 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold rounded-md border theme-accent-bg-soft theme-accent-text"></span>
+              <span id="badge-target" class="px-2 py-0.5 text-[10px] sm:text-[11px] font-mono rounded-md border theme-accent2-bg-soft theme-accent2-text"></span>
+              <span id="live-today-pill" class="px-2 py-0.5 text-[10px] sm:text-[11px] font-mono rounded-md border border-emerald-500/35 bg-emerald-500/10 text-emerald-400"></span>
+            </div>
+            <h1 id="main-dashboard-title" class="heading-dyn mt-1 text-base sm:text-xl font-extrabold tracking-tight text-white"></h1>
+          </div>
+
+          <!-- Top KPIs + Action Buttons -->
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Unified Study Days KPI -->
+            <div class="glass-card rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2.5">
+              <div>
+                <div id="lbl-top-study-days" class="text-[10px] font-mono uppercase tracking-wider text-muted-dyn"></div>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="top-study-days-count" class="text-sm sm:text-base font-mono font-bold theme-accent-text">0</span>
+                  <span id="top-study-streak-mini" class="text-[11px] font-mono text-emerald-400">0p seeria</span>
+                </div>
+              </div>
+              <button type="button" data-action="toggle-today" id="btn-mark-today-top" class="px-2.5 py-1.5 rounded-lg border theme-accent2-bg-soft theme-accent2-text text-[10px] font-mono font-bold hover:brightness-110 transition"></button>
+            </div>
+
+            <!-- Overall Task Progress KPI -->
+            <div class="glass-card rounded-xl px-3 py-1.5 sm:px-3.5 sm:py-2 flex items-center gap-2.5">
+              <div>
+                <div id="lbl-progress-top" class="text-[10px] font-mono uppercase tracking-wider text-muted-dyn"></div>
+                <div class="flex items-baseline gap-2">
+                  <span id="global-progress-pct" class="text-sm sm:text-base font-mono font-bold theme-accent2-text">0%</span>
+                  <span id="global-progress-count" class="text-[11px] font-mono text-muted-dyn">0/0</span>
+                </div>
+              </div>
+              <div class="w-14 sm:w-24 h-2 rounded-full overflow-hidden border border-slate-700/80" style="background-color: var(--bg-base);">
+                <div id="global-progress-bar" class="h-full theme-progress-bar transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button type="button" data-action="toggle-lang" id="lang-toggle-btn" class="text-[11px] font-mono font-bold px-2.5 py-2 rounded-lg border theme-accent-bg-soft theme-accent-text hover:brightness-110 transition cursor-pointer"></button>
+              <button type="button" data-action="toggle-appearance" id="color-panel-btn" class="theme-header-btn text-[11px] font-mono font-bold px-2.5 py-2 rounded-lg cursor-pointer"></button>
+              <button type="button" data-action="export-json" id="export-btn" class="theme-header-btn text-[11px] font-mono px-2.5 py-2 rounded-lg cursor-pointer"></button>
+              <label class="theme-header-btn text-[11px] font-mono px-2.5 py-2 rounded-lg cursor-pointer">
+                <span id="import-btn-label"></span>
+                <input type="file" id="import-json-input" accept=".json" class="hidden" />
+              </label>
+              <button type="button" data-action="reset-all-prompt" id="reset-btn" class="theme-header-btn text-[11px] font-mono hover:text-rose-400 px-2.5 py-2 rounded-lg cursor-pointer"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable Theme & Background Customizer -->
+        <div id="appearance-panel" class="hidden mt-3 p-4 rounded-2xl glass-card space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-card);">
+            <div>
+              <span id="lbl-app-kicker" class="text-[10px] font-mono uppercase tracking-wider theme-accent2-text"></span>
+              <h2 id="lbl-app-title" class="heading-dyn text-sm sm:text-base font-bold text-white"></h2>
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <button type="button" data-action="surface-mode" data-mode="dark" id="mode-dark-btn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono border"></button>
+              <button type="button" data-action="surface-mode" data-mode="light" id="mode-light-btn" class="px-2.5 py-1.5 rounded-lg text-[11px] font-mono border"></button>
+              <button type="button" data-action="reset-theme" id="reset-theme-btn" class="theme-header-btn px-2.5 py-1.5 rounded-lg text-[11px] font-mono cursor-pointer"></button>
+              <button type="button" data-action="toggle-appearance" class="text-xs font-mono text-muted-dyn hover:text-rose-400 px-2 py-1 cursor-pointer">✕</button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <div id="lbl-bg-section" class="text-[11px] font-mono uppercase text-muted-dyn"></div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2" id="bg-presets-grid"></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <label class="theme-inner-box flex items-center justify-between gap-3 p-2.5 rounded-xl">
+                <span id="lbl-custom-bg-hex" class="text-xs font-mono body-dyn"></span>
+                <input type="color" id="custom-bg-picker" value="#090d14" class="h-7 w-16 rounded cursor-pointer bg-transparent border-0" />
+              </label>
+              <div class="theme-inner-box flex items-center justify-between gap-2 p-2.5 rounded-xl">
+                <span id="lbl-texture-mode" class="text-xs font-mono body-dyn"></span>
+                <div class="flex items-center gap-1" id="texture-buttons-group"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-card);">
+            <div id="lbl-accent-section" class="text-[11px] font-mono uppercase text-muted-dyn"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-center">
+              <div class="lg:col-span-7 grid grid-cols-2 sm:grid-cols-5 gap-2" id="accent-presets-grid"></div>
+              <div class="lg:col-span-5 theme-inner-box grid grid-cols-3 gap-2 p-2.5 rounded-xl">
+                <label class="flex flex-col gap-1 text-[10px] font-mono text-muted-dyn cursor-pointer">
+                  <span id="lbl-accent-1"></span>
+                  <input type="color" id="picker-accent-1" value="#f43f8e" class="w-full h-7 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="flex flex-col gap-1 text-[10px] font-mono text-muted-dyn cursor-pointer">
+                  <span id="lbl-accent-2"></span>
+                  <input type="color" id="picker-accent-2" value="#38bdf8" class="w-full h-7 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+                <label class="flex flex-col gap-1 text-[10px] font-mono text-muted-dyn cursor-pointer">
+                  <span id="lbl-accent-3"></span>
+                  <input type="color" id="picker-accent-3" value="#8b5cf6" class="w-full h-7 rounded cursor-pointer bg-transparent border-0" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inline Status / Confirmation Banner -->
+        <div id="status-banner" class="hidden mt-2.5 px-3.5 py-2 rounded-xl border theme-accent2-bg-soft text-xs font-mono body-dyn flex items-center justify-between gap-3">
+          <span id="status-banner-msg"></span>
+          <div id="status-banner-actions" class="flex items-center gap-2"></div>
+        </div>
+
+        <!-- 6 Navigation Tabs (Weekly Planner moved to #2) -->
+        <nav id="main-nav" class="mt-3 flex gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5" role="tablist">
+          <button type="button" data-action="switch-tab" data-tab="tab-monthly" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">01</span>
+            <span id="nav-tab-monthly"></span>
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="tab-weekly" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">02</span>
+            <span id="nav-tab-weekly"></span>
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="tab-study" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">03</span>
+            <span id="nav-tab-study"></span>
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="tab-exams" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">04</span>
+            <span id="nav-tab-exams"></span>
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="tab-career" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">05</span>
+            <span id="nav-tab-career"></span>
+          </button>
+          <button type="button" data-action="switch-tab" data-tab="tab-uni-adhd" class="tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border">
+            <span class="font-mono text-[11px] px-1.5 py-0.5 rounded bg-white/10">06</span>
+            <span id="nav-tab-uni"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full px-3 sm:px-6 py-5 space-y-6">
+
+      <!-- ======================================================= -->
+      <!-- TAB 01: MONTHLY PLAN (DEC 2026 - SEP 1, 2027)           -->
+      <!-- ======================================================= -->
+      <section id="tab-monthly" class="tab-panel space-y-5">
+        <!-- Fixed Külalisloengud Counter Bar -->
+        <div class="glass-card rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-l-4" style="border-left-color: var(--accent-2);">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span id="lbl-guest-lectures-title" class="text-xs sm:text-sm font-mono font-bold text-amber-400"></span>
+            <span id="guest-lectures-badge" class="px-2.5 py-1 rounded-lg border theme-accent2-bg-soft theme-accent2-text text-xs font-mono font-bold">0 / 9</span>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-action="guest-dec" aria-label="Decrease guest lectures" class="theme-header-btn w-8 h-8 rounded-lg active:scale-95 font-mono font-bold text-base transition cursor-pointer">−</button>
+            <button type="button" data-action="guest-inc" aria-label="Increase guest lectures" class="w-8 h-8 rounded-lg theme-gradient-btn hover:opacity-95 active:scale-95 text-white font-mono font-bold text-base transition cursor-pointer">+</button>
+            <label for="guest-target-input" id="lbl-guest-target" class="text-xs font-mono text-muted-dyn ml-1"></label>
+            <input id="guest-target-input" data-action="guest-target" type="number" min="1" max="30" value="9" class="theme-inner-box w-16 px-2 py-1.5 rounded-lg text-xs font-mono text-white text-center" />
+          </div>
+        </div>
+
+        <!-- Filters & Jump to Current Month -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-1.5" id="month-filters"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="jump-current-month" id="btn-jump-current-month" class="px-3 py-1.5 rounded-lg border theme-accent-bg-soft theme-accent-text text-xs font-mono font-bold hover:brightness-110 transition cursor-pointer"></button>
+            <label class="theme-header-btn flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer select-none">
+              <input type="checkbox" id="hide-completed-toggle" data-action="toggle-hide-completed" class="custom-checkbox" />
+              <span id="lbl-hide-completed"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Month Cards Grid -->
+        <div id="month-cards-container" class="grid grid-cols-1 xl:grid-cols-2 2xl:grid-cols-3 gap-4"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 02: WEEKLY PLANNER (NÄDALA PLAAN)                   -->
+      <!-- ======================================================= -->
+      <section id="tab-weekly" class="tab-panel hidden space-y-5">
+        <div class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span id="lbl-wk-kicker" class="text-[11px] font-mono uppercase font-bold theme-accent2-text"></span>
+            <h2 id="lbl-wk-title" class="heading-dyn text-base sm:text-lg font-extrabold text-white mt-0.5"></h2>
+            <p id="lbl-wk-desc" class="body-dyn text-xs sm:text-sm text-slate-300 mt-1"></p>
+          </div>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <select id="weekly-phase-select" data-action="wk-phase-select" class="theme-inner-box px-3 py-2 rounded-xl text-xs font-mono text-white outline-none cursor-pointer"></select>
+            <div class="theme-inner-box px-3.5 py-2 rounded-xl text-xs font-mono">
+              <span id="lbl-wk-done" class="text-muted-dyn"></span>
+              <span id="weekly-progress-text" class="font-bold theme-accent-text">0 / 0</span>
+            </div>
+            <button type="button" data-action="restore-phase-wk" class="theme-header-btn px-3 py-2 rounded-xl hover:border-emerald-400/50 text-xs font-mono text-emerald-400 transition cursor-pointer">
+              <span id="lbl-restore-phase-wk"></span>
+            </button>
+            <button type="button" data-action="reset-weekly" class="theme-header-btn px-3 py-2 rounded-xl hover:border-amber-400/50 text-xs font-mono text-amber-400 transition cursor-pointer">
+              <span id="lbl-reset-week"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Filters + Start-Date Gate + Add Block -->
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div id="weekly-category-filters" class="flex flex-wrap gap-1.5"></div>
+            <label class="theme-inner-box flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-mono body-dyn cursor-pointer select-none">
+              <input type="checkbox" id="hide-unstarted-weekly" data-action="toggle-hide-unstarted" class="custom-checkbox" checked />
+              <span id="lbl-hide-unstarted"></span>
+            </label>
+          </div>
+
+          <form id="weekly-add-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t" style="border-color: var(--border-card);">
+            <div class="sm:col-span-3">
+              <div id="lbl-pick-days" class="text-[10px] font-mono uppercase text-muted-dyn mb-1"></div>
+              <div id="weekly-day-picker-group" class="flex flex-wrap gap-1"></div>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="weekly-cat-select" id="lbl-wk-cat-field" class="block text-[10px] font-mono uppercase text-muted-dyn mb-1"></label>
+              <select id="weekly-cat-select" class="theme-inner-box w-full rounded-xl px-2.5 py-2 text-xs font-mono text-white outline-none"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label for="weekly-start-input" id="lbl-wk-start-field" class="block text-[10px] font-mono uppercase text-muted-dyn mb-1"></label>
+              <input id="weekly-start-input" type="date" class="theme-inner-box w-full rounded-xl px-2.5 py-2 text-xs font-mono text-white outline-none" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="weekly-task-input" id="lbl-wk-task-field" class="block text-[10px] font-mono uppercase text-muted-dyn mb-1"></label>
+              <input id="weekly-task-input" type="text" required class="theme-inner-box w-full rounded-xl px-3 py-2 text-xs text-white outline-none" />
+            </div>
+            <div class="sm:col-span-2 flex items-end">
+              <button id="lbl-add-week-btn" type="submit" class="w-full py-2 px-3 rounded-xl theme-gradient-btn text-white text-xs font-bold hover:opacity-95 transition cursor-pointer"></button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 7-Day Grid -->
+        <div id="weekly-days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7 gap-3.5"></div>
+
+        <!-- Soft-Deleted / Archived Weekly Blocks (Never Gone Forever) -->
+        <div id="weekly-archive-box"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 03: STUDY TRACKER (ÕPPEJÄLGIJA)                     -->
+      <!-- ======================================================= -->
+      <section id="tab-study" class="tab-panel hidden space-y-5">
+        <!-- Study KPI Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="glass-card rounded-2xl p-4 border-l-4" style="border-left-color: var(--accent);">
+            <div id="lbl-st-days" class="text-[11px] font-mono uppercase theme-accent-text"></div>
+            <div id="st-total-days" class="heading-dyn text-2xl font-mono font-extrabold text-white mt-1">0</div>
+            <div id="st-streak-sub" class="text-[11px] text-muted-dyn mt-0.5"></div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4" style="border-left-color: var(--accent-2);">
+            <div id="lbl-st-hours" class="text-[11px] font-mono uppercase theme-accent2-text"></div>
+            <div id="st-total-hours" class="heading-dyn text-2xl font-mono font-extrabold text-white mt-1">0.0h</div>
+            <div id="st-math-est-sub" class="text-[11px] text-muted-dyn mt-0.5"></div>
+          </div>
+          <div class="glass-card rounded-2xl p-4 border-l-4" style="border-left-color: var(--accent-3);">
+            <div id="lbl-st-courses" class="text-[11px] font-mono uppercase theme-accent3-text"></div>
+            <div id="st-courses-done" class="heading-dyn text-2xl font-mono font-extrabold text-white mt-1">0 / 15</div>
+            <div id="st-courses-sub" class="text-[11px] text-muted-dyn mt-0.5"></div>
+          </div>
+          <div class="glass-card rounded-2xl p-4">
+            <div id="lbl-st-tech" class="text-[11px] font-mono uppercase text-emerald-400"></div>
+            <div id="st-tech-hours" class="heading-dyn text-2xl font-mono font-extrabold text-white mt-1">0.0h</div>
+            <div id="st-sessions-sub" class="text-[11px] text-muted-dyn mt-0.5"></div>
+          </div>
+        </div>
+
+        <!-- 42-Day Live Heatmap + Visual Hours Charts -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <!-- Rolling 42-Day Heatmap Ending Today -->
+          <div class="xl:col-span-6 glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-card);">
+                <div>
+                  <span id="lbl-hm-kicker" class="text-[11px] font-mono uppercase font-bold theme-accent-text"></span>
+                  <h3 id="lbl-hm-title" class="heading-dyn text-base sm:text-lg font-bold text-white"></h3>
+                </div>
+                <button type="button" data-action="toggle-today" id="btn-toggle-today-hm" class="px-2.5 py-1.5 rounded-lg border theme-accent-bg-soft theme-accent-text text-xs font-mono font-bold hover:brightness-110 transition cursor-pointer"></button>
+              </div>
+              <p id="lbl-hm-desc" class="text-xs text-muted-dyn mt-2"></p>
+              <div id="days-heatmap-grid" class="mt-3.5 grid grid-cols-7 gap-1.5"></div>
+            </div>
+            <div class="mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-muted-dyn" style="border-color: var(--border-card);">
+              <div id="heatmap-selected-info" class="body-dyn text-slate-200"></div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="lbl-less"></span>
+                <span title="0 min" class="theme-inner-box px-1.5 py-0.5 rounded text-[10px]">0m</span>
+                <span title="1–30 min" class="px-1.5 py-0.5 rounded text-[10px] text-white" style="background-color: color-mix(in srgb, var(--accent) 42%, #1e293b);">1–30m</span>
+                <span title="31–90 min" class="px-1.5 py-0.5 rounded text-[10px] text-white" style="background-color: color-mix(in srgb, var(--accent) 62%, #1e293b);">31–90m</span>
+                <span title="91–180 min" class="px-1.5 py-0.5 rounded text-[10px] text-white" style="background-color: color-mix(in srgb, var(--accent) 82%, #1e293b);">91–180m</span>
+                <span title="180+ min" class="px-1.5 py-0.5 rounded text-[10px] text-white font-bold" style="background-color: var(--accent);">180m+</span>
+                <span id="lbl-more"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hours Per Subject + Last 7 Days Bar Chart -->
+          <div class="xl:col-span-6 glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-card);">
+                <div>
+                  <span id="lbl-hr-kicker" class="text-[11px] font-mono uppercase font-bold theme-accent2-text"></span>
+                  <h3 id="lbl-hr-title" class="heading-dyn text-base sm:text-lg font-bold text-white"></h3>
+                </div>
+                <span id="stat-7d-hours" class="theme-inner-box text-xs font-mono font-bold px-2.5 py-1 rounded-lg theme-accent2-text">0.0h / 7p</span>
+              </div>
+              <div id="subject-hours-bars" class="mt-3.5 space-y-2.5"></div>
+            </div>
+            <div class="mt-4 pt-3 border-t" style="border-color: var(--border-card);">
+              <div id="lbl-7d-title" class="text-[10px] font-mono uppercase text-muted-dyn mb-2"></div>
+              <div id="last-7-days-chart" class="theme-inner-box grid grid-cols-7 gap-2 items-end h-28 p-2.5 rounded-xl"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Stopwatch + Manual Session Logger + Session History -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-6 glass-card rounded-2xl p-5 space-y-4">
+            <!-- Stopwatch Panel -->
+            <div class="theme-inner-box p-3.5 rounded-xl space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span id="lbl-sw-kicker" class="text-[10px] font-mono theme-accent2-text uppercase font-bold"></span>
+                  <h3 id="lbl-sw-title" class="heading-dyn text-base font-bold text-white"></h3>
+                </div>
+                <span id="timer-display" class="font-mono text-xl sm:text-2xl font-extrabold text-amber-400 tracking-wider">00:00:00</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <select id="timer-subject-select" class="theme-inner-box rounded-lg px-2.5 py-1.5 text-xs font-mono text-white outline-none"></select>
+                <input id="timer-note-input" type="text" class="theme-inner-box rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-action="timer-start" id="timer-start-btn" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-mono font-bold hover:brightness-110 transition cursor-pointer"></button>
+                <button type="button" data-action="timer-pause" id="timer-pause-btn" class="px-3 py-1.5 rounded-lg bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-mono font-bold hover:brightness-110 transition cursor-pointer"></button>
+                <button type="button" data-action="timer-reset" id="timer-reset-btn" class="theme-header-btn px-3 py-1.5 rounded-lg text-xs font-mono cursor-pointer"></button>
+                <button type="button" data-action="timer-save" id="timer-save-btn" class="px-3 py-1.5 rounded-lg theme-gradient-btn text-white text-xs font-mono font-bold hover:opacity-95 transition cursor-pointer ml-auto"></button>
+              </div>
+            </div>
+
+            <!-- Manual Session Logger Form -->
+            <form id="study-log-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="log-subject" id="lbl-f-sub" class="block text-[11px] font-mono text-muted-dyn mb-1"></label>
+                <select id="log-subject" class="theme-inner-box w-full rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none"></select>
+              </div>
+              <div>
+                <label for="log-date" id="lbl-f-date" class="block text-[11px] font-mono text-muted-dyn mb-1"></label>
+                <input id="log-date" type="date" required class="theme-inner-box w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-white outline-none" />
+              </div>
+              <div>
+                <label for="log-minutes" id="lbl-f-mins" class="block text-[11px] font-mono text-muted-dyn mb-1"></label>
+                <input id="log-minutes" type="number" min="1" max="720" value="45" required class="theme-inner-box w-full rounded-xl px-3 py-2 text-xs sm:text-sm font-mono text-white outline-none" />
+              </div>
+              <div>
+                <label for="log-note" id="lbl-f-note" class="block text-[11px] font-mono text-muted-dyn mb-1"></label>
+                <input id="log-note" type="text" class="theme-inner-box w-full rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none" />
+              </div>
+              <div class="sm:col-span-2 flex justify-end pt-1">
+                <button id="lbl-f-submit" type="submit" class="px-5 py-2 rounded-xl theme-gradient-btn text-white text-xs sm:text-sm font-bold hover:opacity-95 transition cursor-pointer"></button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Logged Sessions History -->
+          <div class="xl:col-span-6 glass-card rounded-2xl p-5">
+            <div class="flex items-center justify-between gap-2 mb-3 flex-wrap">
+              <h3 id="lbl-hist-title" class="heading-dyn text-base font-bold text-white"></h3>
+              <select id="history-subject-filter" class="theme-inner-box rounded-lg px-2.5 py-1 text-xs font-mono text-slate-200 outline-none"></select>
+            </div>
+            <div id="study-log-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+          </div>
+        </div>
+
+        <!-- Lai Matemaatika Kursused 1–15 Tracker -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b" style="border-color: var(--border-card);">
+            <div>
+              <span id="lbl-k15-kicker" class="text-xs font-mono theme-accent2-text uppercase font-bold"></span>
+              <h3 id="lbl-k15-title" class="heading-dyn text-lg font-bold text-white"></h3>
+            </div>
+            <div id="kursus-filter-group" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div id="kursused-15-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 100% Free Self-Study Guides (Lai Matemaatika + Eesti Keel) -->
+        <div id="free-study-guide-cards" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 04: EXAMS & UNI GUARANTEES (EKSAMID JA GARANTIID)   -->
+      <!-- ======================================================= -->
+      <section id="tab-exams" class="tab-panel hidden space-y-5">
+        <!-- Interactive TalTech & TÜ Guarantee Calculator -->
+        <div class="glass-card rounded-2xl p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b" style="border-color: var(--border-card);">
+            <div>
+              <span id="lbl-sim-kicker" class="text-xs font-mono uppercase tracking-wider theme-accent-text font-bold"></span>
+              <h2 id="lbl-sim-title" class="heading-dyn text-lg sm:text-xl font-bold text-white"></h2>
+            </div>
+            <span id="lbl-sim-hint" class="theme-inner-box text-xs font-mono text-muted-dyn px-3 py-1.5 rounded-lg"></span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-5">
+            <div class="lg:col-span-5 theme-inner-box space-y-4 p-4 rounded-xl">
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span id="lbl-sl-math" class="body-dyn"></span>
+                  <span id="val-math" class="font-bold theme-accent2-text">65 p</span>
+                </div>
+                <input id="slider-math" type="range" min="0" max="100" value="65" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span id="lbl-sl-est" class="body-dyn"></span>
+                  <span id="val-est" class="font-bold theme-accent-text">58 p</span>
+                </div>
+                <input id="slider-est" type="range" min="0" max="100" value="58" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span id="lbl-sl-mooc" class="body-dyn"></span>
+                  <span id="val-mooc" class="font-bold theme-accent3-text">90%</span>
+                </div>
+                <input id="slider-mooc" type="range" min="0" max="100" value="90" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-mono mb-1.5">
+                  <span id="lbl-sl-akad" class="body-dyn"></span>
+                  <span id="val-akad" class="font-bold text-emerald-400">62 p</span>
+                </div>
+                <input id="slider-akad" type="range" min="0" max="100" value="62" class="w-full" />
+              </div>
+              <label class="glass-card flex items-center justify-between p-3 rounded-lg cursor-pointer">
+                <div>
+                  <div id="lbl-init-toggle" class="heading-dyn text-xs font-semibold text-white"></div>
+                  <div id="lbl-init-sub" class="text-[11px] text-muted-dyn"></div>
+                </div>
+                <input id="toggle-init" type="checkbox" class="custom-checkbox" />
+              </label>
+            </div>
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="uni-simulator-results"></div>
+          </div>
+        </div>
+
+        <!-- 4-Program Guarantee Table + PERG 16h Praktika & Küpsuseksam -->
+        <div class="grid grid-cols-1 xl:grid-cols-12 gap-5">
+          <div class="xl:col-span-8 glass-card rounded-2xl p-5 overflow-hidden">
+            <h3 id="lbl-guarantees-table-title" class="heading-dyn text-base sm:text-lg font-bold text-white mb-3"></h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead id="guarantees-table-head"></thead>
+                <tbody id="guarantees-table-body" class="divide-y divide-slate-800/40"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="xl:col-span-4 glass-card rounded-2xl p-5 space-y-3">
+            <span id="lbl-perg-kicker" class="text-[11px] font-mono uppercase font-bold text-amber-400"></span>
+            <h3 id="lbl-perg-title" class="heading-dyn text-base sm:text-lg font-bold text-white"></h3>
+            <div id="perg-clearance-list" class="space-y-2.5 pt-1"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 05: NOCTURNAL CAREER BRIDGE (ÖINE KARJÄÄRISILD)     -->
+      <!-- ======================================================= -->
+      <section id="tab-career" class="tab-panel hidden space-y-5">
+        <!-- 3-Stage Nocturnal Career Bridge -->
+        <div id="career-stages-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <!-- Salary Benchmarks + TLS § 45 Night & Holiday Pay Calculator -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 glass-card rounded-2xl p-5">
+            <span id="lbl-sal-kicker" class="text-xs font-mono theme-accent-text uppercase font-bold"></span>
+            <h3 id="lbl-sal-title" class="heading-dyn text-base sm:text-lg font-bold text-white mt-0.5"></h3>
+            <div id="salary-bars-container" class="mt-4 space-y-3.5"></div>
+          </div>
+
+          <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col justify-between">
+            <div>
+              <span class="text-xs font-mono theme-accent2-text uppercase font-bold">TLS § 45</span>
+              <h3 id="lbl-tls-title" class="heading-dyn text-base sm:text-lg font-bold text-white mt-0.5"></h3>
+              <p id="lbl-tls-desc" class="text-xs text-muted-dyn mt-1"></p>
+              <div class="theme-inner-box mt-4 space-y-3 p-3.5 rounded-xl">
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span id="lbl-tls-base" class="body-dyn"></span>
+                    <span id="calc-base-val" class="font-bold">€2,200</span>
+                  </div>
+                  <input id="calc-base" type="range" min="1200" max="4500" step="100" value="2200" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span id="lbl-tls-night" class="theme-accent2-text"></span>
+                    <span id="calc-night-val" class="theme-accent2-text font-bold">80 h</span>
+                  </div>
+                  <input id="calc-night" type="range" min="0" max="168" step="4" value="80" class="w-full" />
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-mono mb-1">
+                    <span id="lbl-tls-hol" class="theme-accent-text"></span>
+                    <span id="calc-holiday-val" class="theme-accent-text font-bold">8 h</span>
+                  </div>
+                  <input id="calc-holiday" type="range" min="0" max="32" step="4" value="8" class="w-full" />
+                </div>
+              </div>
+            </div>
+            <div class="mt-4 p-3.5 rounded-xl border theme-accent2-bg-soft flex items-center justify-between">
+              <div>
+                <div id="lbl-tls-total-lbl" class="text-[11px] font-mono text-muted-dyn"></div>
+                <div id="calc-total-gross" class="heading-dyn text-xl font-mono font-extrabold text-white">€2,567 / kuu</div>
+              </div>
+              <div class="text-right">
+                <div id="lbl-tls-lift-lbl" class="text-[11px] font-mono text-muted-dyn"></div>
+                <div id="calc-bonus-lift" class="text-sm font-mono font-bold text-emerald-400">+€367</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- AI Doom Factor Audit -->
+        <div id="ai-audit-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- ======================================================= -->
+      <!-- TAB 06: UNI & ADHD (ÜLIKOOL JA ATH)                     -->
+      <!-- ======================================================= -->
+      <section id="tab-uni-adhd" class="tab-panel hidden space-y-5">
+        <!-- TalTech vs TÜ Program Cards -->
+        <div id="uni-comparison-cards" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Official TalTech & TÜ Accommodations -->
+        <div id="official-accommodations-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+        <!-- Practical ADHD & Night-Owl Playbook -->
+        <div class="glass-card rounded-2xl p-5 border-t-4" style="border-top-color: var(--accent);">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b" style="border-color: var(--border-card);">
+            <div>
+              <span id="lbl-adhd-kicker" class="text-xs font-mono uppercase font-bold theme-accent-text"></span>
+              <h2 id="lbl-adhd-title" class="heading-dyn text-lg sm:text-xl font-bold text-white mt-0.5"></h2>
+            </div>
+            <span id="lbl-adhd-tag" class="text-xs font-mono px-2.5 py-1 rounded-lg border theme-accent3-bg-soft theme-accent3-text self-start"></span>
+          </div>
+          <div id="adhd-tips-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5"></div>
+        </div>
+
+        <!-- Master Keep Doing vs Do Less Matrix -->
+        <div class="glass-card rounded-2xl p-5 overflow-hidden">
+          <h3 id="lbl-master-table-title" class="heading-dyn text-base sm:text-lg font-bold text-white mb-3"></h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead id="master-table-head"></thead>
+              <tbody id="master-table-body" class="divide-y divide-slate-800/40"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. LIVE DATE & STRING UTILITIES
+    // =========================================================
+    function getLocalTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function addDaysISO(isoStr, days) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + days);
+      const yy = dt.getFullYear();
+      const mm = String(dt.getMonth() + 1).padStart(2, '0');
+      const dd = String(dt.getDate()).padStart(2, '0');
+      return `${yy}-${mm}-${dd}`;
+    }
+
+    function getCurrentActiveMonthCardId() {
+      const now = new Date();
+      const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const map = {
+        '2026-12': 'dec-2026',
+        '2027-01': 'jan-2027',
+        '2027-02': 'feb-2027',
+        '2027-03': 'mar-2027',
+        '2027-04': 'apr-2027',
+        '2027-05': 'may-2027',
+        '2027-06': 'jun-2027',
+        '2027-07': 'jul-2027',
+        '2027-08': 'aug-sep-2027',
+        '2027-09': 'aug-sep-2027'
+      };
+      if (map[ym]) return map[ym];
+      return ym < '2026-12' ? 'dec-2026' : 'aug-sep-2027';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================
+    // 2. THEME & BACKGROUND PRESET DEFINITIONS
+    // =========================================================
+    const BG_PRESETS = [
+      { id: 'obsidian', en: 'Obsidian', et: 'Obsidiaan', hex: '#090d14', mode: 'dark' },
+      { id: 'midnight', en: 'Midnight', et: 'Kesköö', hex: '#0b1120', mode: 'dark' },
+      { id: 'velvet', en: 'Velvet Plum', et: 'Tume ploom', hex: '#130b1c', mode: 'dark' },
+      { id: 'forest', en: 'Deep Pine', et: 'Sügav mets', hex: '#081412', mode: 'dark' },
+      { id: 'pitch', en: 'Pitch OLED', et: 'OLED must', hex: '#030508', mode: 'dark' },
+      { id: 'daylight', en: 'Daylight', et: 'Päevavalgus', hex: '#f1f5f9', mode: 'light' }
+    ];
+
+    const TEXTURE_OPTIONS = [
+      { id: 'aurora', en: 'Aurora', et: 'Virmalised' },
+      { id: 'grid', en: 'Grid', et: 'Ruudustik' },
+      { id: 'dots', en: 'Dots', et: 'Täpid' },
+      { id: 'flat', en: 'Flat', et: 'Puhas' }
+    ];
+
+    const ACCENT_PRESETS = [
+      { id: 'hot-magenta', en: 'Neon Rose', et: 'Neoonroosa', a1: '#f43f8e', a2: '#38bdf8', a3: '#8b5cf6' },
+      { id: 'cyber-cyan', en: 'Cyber Cyan', et: 'Kübertsüaan', a1: '#06b6d4', a2: '#a855f7', a3: '#10b981' },
+      { id: 'emerald-gold', en: 'Emerald', et: 'Smaragd', a1: '#10b981', a2: '#38bdf8', a3: '#f59e0b' },
+      { id: 'violet-amber', en: 'Amethyst', et: 'Ametüst', a1: '#a855f7', a2: '#f59e0b', a3: '#ec4899' },
+      { id: 'crimson-ice', en: 'Crimson Ice', et: 'Karmiin', a1: '#f43f5e', a2: '#60a5fa', a3: '#14b8a6' }
+    ];
+
+    // =========================================================
+    // 3. DATA: MONTHLY PLAN WITH PHASE-EVOLVING HABITS & ATOMIC CHECKBOXES
+    // =========================================================
+    const MONTHLY_PLAN = [
+      {
+        id: 'dec-2026',
+        phase: 'FOUNDATION',
+        monthEn: 'Dec 2026',
+        monthEt: 'Detsember 2026',
+        badgeEn: 'MOCK & MOOC REG',
+        badgeEt: 'PROOVIEKSAM & MOOC',
+        goalEn: 'Sit Dec 17 Estonian proovieksam, register for TÜ Python MOOC, audit K1–K15 math gaps & book 16h volunteering.',
+        goalEt: 'Tee 17.12 eesti keele proovieksam, registreeru TÜ Pythoni MOOC-ile, kaardista K1–K15 matemaatika lüngad ja broneeri 16h praktika.',
+        rhythmEn: [
+          'Eesti keel (3×/wk until Dec 17 mock): 2× timed lugemisosa (40 pts) + 1× practice essay (≥400 words) with ÕS.',
+          'Lai matemaatika (2×/wk): solve 1 past Harno exam section-by-section to flag weak courses (K1–K15).'
+        ],
+        rhythmEt: [
+          'Eesti keel (3× nädalas kuni 17.12 proovieksamini): 2× ajastatud lugemisosa (40 p) + 1× proovikirjand (≥400 sõna) ÕS-iga.',
+          'Lai matemaatika (2× nädalas): 1 vana Harno eksam osade kaupa, et märkida ära nõrgad kursused (K1–K15).'
+        ],
+        tasks: [
+          { id: 'm-dec-1', en: 'Dec 17: Take PERG Estonian proovieksam.', et: '17.12: Tee PERG-i eesti keele proovieksam.' },
+          { id: 'm-dec-2', en: 'Register for TÜ "Tehnoloogia tarbijast loojaks" (Jan 25–Apr 11, 2027).', et: 'Registreeru TÜ kursusele „Tehnoloogia tarbijast loojaks” (25.01–11.04.2027).' },
+          { id: 'm-dec-3', en: 'Audit Lai matemaatika course gaps (K1–K15) with 1 past Harno paper.', et: 'Kaardista laia matemaatika kursuste lüngad (K1–K15) ühe varasema Harno tööga.' },
+          { id: 'm-dec-4', en: 'Book 16h kogukonnapraktika placement.', et: 'Broneeri 16h kogukonnapraktika koht ja ajad.' }
+        ],
+        keepEn: '400-word essay structure & ÕS lookup.',
+        keepEt: '400-sõnalise kirjandi struktuur ja ÕS-i kontroll.',
+        lessEn: 'Unscheduled late-night scrolling during mock week.',
+        lessEt: 'Sihitult hilisõhtune kerimine proovieksami nädalal.'
+      },
+      {
+        id: 'jan-2027',
+        phase: 'FOUNDATION',
+        monthEn: 'Jan 2027',
+        monthEt: 'Jaanuar 2027',
+        badgeEn: 'EIS & PYTHON START',
+        badgeEt: 'EIS JA PYTHONI START',
+        goalEn: 'Lock EIS exam registration (+ Cambridge C2 exemption proof), start TÜ Python MOOC on Jan 25 & finish 8+ volunteering hours.',
+        goalEt: 'Kinnita EIS-is eksamid (+ Cambridge C2 vabastustõend), alusta 25.01 TÜ Pythoni MOOC-i ja tee 8+ tundi praktikat.',
+        rhythmEn: [
+          'Lai matemaatika (3×/wk): 2× weak-course theory/drills (K1–K15) + 1× error-log re-solve.',
+          'Eesti keel (1–2×/wk): 1× lugemisosa with Harno key comparison + 2 opinion articles into example bank.',
+          'TÜ Python MOOC (from Jan 25, 2×/wk): weekly coding tasks (target ≥90%).'
+        ],
+        rhythmEt: [
+          'Lai matemaatika (3× nädalas): 2× nõrga kursuse teooria/harjutused (K1–K15) + 1× vigade logi ümberlahendamine.',
+          'Eesti keel (1–2× nädalas): 1× lugemisosa võtme võrdlusega + 2 arvamusartiklit näitepanka.',
+          'TÜ Python MOOC (alates 25.01, 2× nädalas): iganädalased ülesanded (siht ≥90%).'
+        ],
+        tasks: [
+          { id: 'm-jan-1', en: 'By Jan 20: Register Eesti keel & Lai matemaatika in EIS.', et: 'Hiljemalt 20.01: Registreeri EIS-is eesti keel ja lai matemaatika.' },
+          { id: 'm-jan-1b', en: 'By Jan 20: Attach Cambridge C2 certificate in EIS for English exam exemption.', et: 'Hiljemalt 20.01: Lisa EIS-is Cambridge C2 tunnistus inglise keele eksamist vabastamiseks.' },
+          { id: 'm-jan-2', en: 'Jan 25: Start TÜ "Tehnoloogia tarbijast loojaks" (10 wks, free, 3 EAP).', et: '25.01: Alusta TÜ MOOC-i „Tehnoloogia tarbijast loojaks” (10 nädalat, tasuta, 3 EAP).' },
+          { id: 'm-jan-3', en: 'Complete at least 8 of 16 kogukonnapraktika hours.', et: 'Tee vähemalt 8 tundi 16-st kogukonnapraktika tunnist.' }
+        ],
+        keepEn: 'Steady weekly Python MOOC tasks & course-by-course math repair.',
+        keepEt: 'Iganädalased Pythoni ülesanded ja kursuste kaupa matemaatika parandus.',
+        lessEn: 'Studying English exam or starting multiple coding courses.',
+        lessEt: 'Inglise keele eksamiks õppimine või mitme koodikursuse paralleelne alustamine.'
+      },
+      {
+        id: 'feb-2027',
+        phase: 'FOUNDATION',
+        monthEn: 'Feb 2027',
+        monthEt: 'Veebruar 2027',
+        badgeEn: '16H PRAKTIKA DONE',
+        badgeEt: '16H PRAKTIKA VALMIS',
+        goalEn: 'Finish all 16h kogukonnapraktika before Mar 8 & transition math into timed past exam sections.',
+        goalEt: 'Lõpeta kõik 16h kogukonnapraktikat enne 8. märtsi ja liigu ajastatud eksamiülesannete juurde.',
+        rhythmEn: [
+          'Lai matemaatika (3×/wk): 2× Part I speed drills (target 42–48/50 pts) + 1× Part II problem types.',
+          'Eesti keel (2×/wk): 1× lugemisosa + 1× teacher-graded 400-word essay every 2 weeks.',
+          'TÜ Python MOOC (2×/wk) + 16h volunteering (1 shift/wk to finish before Mar 8).'
+        ],
+        rhythmEt: [
+          'Lai matemaatika (3× nädalas): 2× I osa kiirustreening (eesmärk 42–48/50 p) + 1× II osa tüüpülesanded.',
+          'Eesti keel (2× nädalas): 1× lugemisosa + üle nädala 1 juhendatud kirjand õpetajale.',
+          'TÜ Python MOOC (2× nädalas) + 16h praktika (1 vahetus nädalas, et lõpetada enne 8. märtsi).'
+        ],
+        tasks: [
+          { id: 'm-feb-1', en: 'Finish all 16h kogukonnapraktika hours before Mar 8.', et: 'Lõpeta kõik 16h kogukonnapraktika tunnid enne 8. märtsi.' },
+          { id: 'm-feb-1b', en: 'Submit PERG kogukonnapraktika reflection/report before Mar 8.', et: 'Esita PERG-i kogukonnapraktika aruanne enne 8. märtsi.' },
+          { id: 'm-feb-2', en: 'Keep Python MOOC ≥90% and start final coding project early.', et: 'Hoia Pythoni MOOC ≥90% ja alusta lõpuprojektiga varakult.' },
+          { id: 'm-feb-3', en: 'Complete 1 full timed lai matemaatika past exam.', et: 'Lahenda 1 täisajastatud laia matemaatika eksamitöö.' }
+        ],
+        keepEn: 'External feedback on practice essays.',
+        keepEt: 'Väline tagasiside harjutuskirjanditele.',
+        lessEn: 'Leaving 16h volunteering until spring.',
+        lessEt: '16h vabatahtliku töö lükkamine kevadesse.'
+      },
+      {
+        id: 'mar-2027',
+        phase: 'EXAMS',
+        monthEn: 'Mar 2027',
+        monthEt: 'Märts 2027',
+        badgeEn: 'ESTONIAN SPRINT & MOCK',
+        badgeEt: 'EESTI SPRINT & PROOVIEKSAM',
+        goalEn: 'Book TÜ Akadeemiline test (Mar 1–10), compete in INIT 2027 (Mar 6–7), audit Mar 10 math mock & push Estonian before Apr 12.',
+        goalEt: 'Broneeri 1.–10.03 akadeemiline test, osale 6.–7.03 INIT-il, tee 10.03 matemaatika proovieksam ja vii eesti keel tippvormi.',
+        rhythmEn: [
+          'Eesti keel (3×/wk — top priority before Apr 12 exam): 2× full timed lugemisosa + 1× timed essay (≥400w, ÕS 2026).',
+          'Lai matemaatika (2×/wk): patch Mar 10 mock errors + 1 timed exam section/wk.',
+          'TÜ Python MOOC (2×/wk): lock mid-course tests and final project.'
+        ],
+        rhythmEt: [
+          'Eesti keel (3× nädalas — põhiprioriteet enne 12.04 eksamit): 2× täismahus lugemisosa + 1× ajastatud kirjand (≥400 sõna, ÕS 2026).',
+          'Lai matemaatika (2× nädalas): 10.03 proovieksami vigade lappimine + 1 eksamiosa nädalas.',
+          'TÜ Python MOOC (2× nädalas): vahetestide ja lõpuprojekti lukustamine.'
+        ],
+        tasks: [
+          { id: 'm-mar-1', en: 'Mar 1–10: Book TÜ Akadeemiline test in SAIS (Apr 3 or Apr 17).', et: '1.–10.03: Broneeri SAIS-is TÜ akadeemiline test (3.04 või 17.04).' },
+          { id: 'm-mar-1b', en: 'From Mar 1: Check TalTech SAIS admission conditions & requirements.', et: 'Alates 1.03: Kontrolli TalTech-i SAIS-i vastuvõtutingimusi.' },
+          { id: 'm-mar-2', en: 'Mar 6–7: Attend TalTech INIT 2027 in Tallinn (top 5 win direct IT admission).', et: '6.–7.03: Osale Tallinnas INIT 2027-l (esiviisik saab otse IT-sse).' },
+          { id: 'm-mar-3', en: 'Mar 10: Sit PERG Matemaatika proovieksam G3.', et: '10.03: Tee PERG-i matemaatika proovieksam G3.' },
+          { id: 'm-mar-4', en: 'By Mar 31: Finish Python MOOC coding project.', et: 'Hiljemalt 31.03: Lõpeta Pythoni MOOC-i programmeerimisprojekt.' }
+        ],
+        keepEn: 'Targeted fixes from the Mar 10 math mock.',
+        keepEt: 'Sihipärane vigade parandus 10.03 matemaatika proovieksamist.',
+        lessEn: 'Waiting to register for the Akadeemiline test (Tallinn seats fill fast).',
+        lessEt: 'Akadeemilise testi registreerimisega viivitamine (Tallinna kohad täituvad kiiresti).'
+      },
+      {
+        id: 'apr-2027',
+        phase: 'EXAMS',
+        monthEn: 'Apr 2027',
+        monthEt: 'Aprill 2027',
+        badgeEn: 'ESTONIAN & TÜ LOCKS',
+        badgeEt: 'EESTI KEEL & TÜ',
+        goalEn: 'Submit Python MOOC (≥90%) ahead of Apr 11, take Akadeemiline test & execute Apr 12 Estonian State Exam.',
+        goalEt: 'Esita Pythoni MOOC (≥90%) enne 11.04, tee akadeemiline test ja soorita 12.04 eesti keele riigieksam.',
+        rhythmEn: [
+          'Apr 1–11: Final Estonian polish (2× lugemisosa + 1× essay outline + example bank review) & finish Python MOOC.',
+          'From Apr 13 (Estonian done — 0h!): 100% of freed time shifts to Lai matemaatika (4×/wk full Part I + II simulations).'
+        ],
+        rhythmEt: [
+          '1.–11. aprill: Eesti keele viimane viimistlus (2× lugemist + 1 kirjandi kava + näitepanga ülevaatus) ja Pythoni MOOC-i lõpetamine.',
+          'Alates 13. aprillist (eesti keel läbi — 0 tundi!): kogu vabanenud aeg läheb laiale matemaatikale (4× nädalas täismahus I + II osa simulatsioonid).'
+        ],
+        tasks: [
+          { id: 'm-apr-1', en: 'By Apr 5–7: Submit Python MOOC arvestustöö (before Apr 11 close) aiming for ≥90%.', et: 'Hiljemalt 5.–7.04: Esita Pythoni MOOC-i arvestustöö (enne 11.04 lõppu), siht ≥90%.' },
+          { id: 'm-apr-2', en: 'Apr 3 or 17: Sit TÜ Akadeemiline test (≥70 guarantees Informaatika).', et: '3.04 või 17.04: Tee TÜ akadeemiline test (≥70 tagab Informaatika koha).' },
+          { id: 'm-apr-3', en: 'Apr 12: Sit Estonian State Exam (emakeelena).', et: '12.04: Soorita eesti keele riigieksam (emakeelena).' },
+          { id: 'm-apr-4', en: 'Apr 13–30: Pivot 100% of weekly study blocks to Lai matemaatika.', et: '13.–30.04: Suuna 100% nädalaplaanist laiale matemaatikale.' }
+        ],
+        keepEn: 'Steady pre-exam sleep & post-Apr 12 math volume.',
+        keepEt: 'Ühtlane uni enne eksameid ja tugev matemaatikamaht pärast 12.04.',
+        lessEn: 'Side coding/cyber between Apr 1 and Apr 12.',
+        lessEt: 'Kõrvaltegevused koodi ja küberiga 1.–12.04.'
+      },
+      {
+        id: 'may-2027',
+        phase: 'EXAMS',
+        monthEn: 'May 2027',
+        monthEt: 'Mai 2027',
+        badgeEn: 'MATH EXAM & KÜPSUSEKSAM',
+        badgeEt: 'MATEMAATIKA & KÜPSUSEKSAM',
+        goalEn: 'Peak for May 19 Lai matemaatika exam (≥65–70+) & submit küpsuseksam slides by May 28.',
+        goalEt: 'Saavuta 19.05 laia matemaatika eksamil tipptase (≥65–70+) ja esita 28.05 küpsuseksami slaidid.',
+        rhythmEn: [
+          'May 1–18: Lai matemaatika (4–5×/wk) — timed Harno full exams (Part I 120m + Part II 150m) + [A]/[B]/[C] error log.',
+          'From May 20 (state exams done!): math drops to zero; shift to PERG küpsuseksam prep (3×/wk).'
+        ],
+        rhythmEt: [
+          '1.–18. mai: Lai matemaatika (4–5× nädalas) — täismahus Harno eksamid ajapiiranguga (I osa 120m + II osa 150m) + 3-kategooria vigade logi.',
+          'Alates 20. maist (riigieksamid tehtud!): matemaatika nulli, asemele PERG-i küpsuseksami ettevalmistus (3× nädalas).'
+        ],
+        tasks: [
+          { id: 'm-may-1', en: 'May 19: Execute Lai matemaatika State Exam.', et: '19.05: Soorita laia matemaatika riigieksam.' },
+          { id: 'm-may-2', en: 'By May 28: Submit PERG küpsuseksam slides/presentation.', et: 'Hiljemalt 28.05: Esita PERG-i küpsuseksami slaidid/esitlus.' },
+          { id: 'm-may-3', en: 'Complete remaining külalisloengud notes before graduation.', et: 'Vormista viimased külalisloengute märkmed enne lõpetamist.' }
+        ],
+        keepEn: 'Securing clean Part I points (42–48/50) first.',
+        keepEt: 'Kindlate I osa punktide (42–48/50) esmalt kindlustamine.',
+        lessEn: 'Cramming brand-new advanced topics in the final 72 hours.',
+        lessEt: 'Uute keeruliste teemade tuupimine viimasel 72 tunnil.'
+      },
+      {
+        id: 'jun-2027',
+        phase: 'LAUNCH',
+        monthEn: 'Jun 2027',
+        monthEt: 'Juuni 2027',
+        badgeEn: 'GRADUATION & SAIS',
+        badgeEt: 'LÕPETAMINE & SAIS',
+        goalEn: 'Pass PERG küpsuseksam, graduate on Jun 20, inspect Jun 16 scores & submit SAIS applications.',
+        goalEt: 'Soorita PERG-i küpsuseksam, lõpeta 20.06, vaata 16.06 tulemusi ja esita SAIS-i avaldused.',
+        rhythmEn: [
+          'Exam period: final küpsuseksam rehearsal (3×/wk — 10–12 min pitch + Q&A).',
+          'Post-graduation: check SAIS applications & special-admission locks (2×/wk) + optional Jun 29–30 TalTech retakes.'
+        ],
+        rhythmEt: [
+          'Eksamiperioodil: küpsuseksami viimane lihv (3× nädalas — 10–12 min esitlus + küsimused).',
+          'Pärast lõpetamist: SAIS-i avalduste ja eritingimuste kontroll (2× nädalas) + vajadusel 29.–30.06 TalTechi erikatsed.'
+        ],
+        tasks: [
+          { id: 'm-jun-1', en: 'Jun 9, 11, or 14: Sit PERG küpsuseksam.', et: '9., 11. või 14.06: Soorita PERG-i küpsuseksam.' },
+          { id: 'm-jun-2', en: 'Jun 16: Check national exam scores in EIS.', et: '16.06: Vaata riigieksamite tulemusi EIS-is.' },
+          { id: 'm-jun-3', en: 'Jun 20: Graduate from PERG (lõpuaktus).', et: '20.06: Lõpeta PERG (lõpuaktus).' },
+          { id: 'm-jun-4', en: 'Jun 15–29: Submit SAIS applications to TalTech & Tartu Ülikool.', et: '15.–29.06: Esita SAIS-is avaldused TalTech-i ja Tartu Ülikooli.' },
+          { id: 'm-jun-5', en: 'Optional (requires ≥40 Broad Math): register by Jun 28 (12:00) for Jun 29–30 TalTech retakes.', et: 'Vajadusel (nõuab ≥40 laia matemaatikat): registreeru 28.06 kl 12:00 29.–30.06 TalTechi erikatsetele.' }
+        ],
+        keepEn: 'Decompressing cleanly after June 20 graduation.',
+        keepEt: 'Korralik puhkus pärast 20. juuni lõpuaktust.',
+        lessEn: 'Skipping June 29–30 retake prep if a score sits just below IAIB/IAAB cutoffs.',
+        lessEt: '29.–30.06 erikatsete vahelejätmine, kui punktid jäid napilt alla IAIB/IAAB piiri.'
+      },
+      {
+        id: 'jul-2027',
+        phase: 'LAUNCH',
+        monthEn: 'Jul 2027',
+        monthEt: 'Juuli 2027',
+        badgeEn: 'SEAT LOCK & TECH LAB',
+        badgeEt: 'ÕPPEKOHT & KÜBER/KOOD',
+        goalEn: 'Confirm binding SAIS seat by Jul 14 (23:59) & build nocturnal TryHackMe / Bandit / Python skills.',
+        goalEt: 'Kinnita SAIS-is õppekoht 14.07 kl 23:59-ks ja alusta õhtuse/öise TryHackMe, Banditi ja Pythoniga.',
+        rhythmEn: [
+          'Cyber / Linux (2–3×/wk evenings, 1–2h): TryHackMe Pre-Security & OverTheWire Bandit CLI without exam stress.',
+          'Admin (1×/wk): inspect fall timetables (IAAB sessioonõpe vs IAIB vs TÜ) & confirm SAIS seat.'
+        ],
+        rhythmEt: [
+          'Küber / Linux (2–3× nädalas õhtuti, 1–2 h): TryHackMe Pre-Security ja OverTheWire Bandit käsurida ilma eksamistressita.',
+          'Admin (1× nädalas): võrdle sügissemestri tunniplaane (IAAB sessioonõpe vs IAIB vs TÜ) ja kinnita SAIS-i õppekoht.'
+        ],
+        tasks: [
+          { id: 'm-jul-1', en: 'Jul 5 (12:00): TalTech SAIS closes; Jul 7–11 specialty tests if applicable.', et: '05.07 kl 12:00: TalTech SAIS sulgub; 7.–11.07 erialakatsed vajadusel.' },
+          { id: 'm-jul-2', en: 'By Jul 14 (23:59): Confirm binding university admission offer in SAIS.', et: 'Hiljemalt 14.07 kl 23:59: Kinnita SAIS-is sisseastumispakkumine.' },
+          { id: 'm-jul-3', en: 'Finish TryHackMe Pre-Security & start OverTheWire Bandit.', et: 'Lõpeta TryHackMe Pre-Security ja alusta OverTheWire Banditit.' }
+        ],
+        keepEn: 'Hands-on terminal & Python practice pushed to GitHub.',
+        keepEt: 'Praktiline käsurea- ja Pythoni harjutamine GitHubis.',
+        lessEn: 'Missing the July 14 SAIS confirmation deadline.',
+        lessEt: '14. juuli SAIS-i kinnitustähtaja unustamine.'
+      },
+      {
+        id: 'aug-sep-2027',
+        phase: 'LAUNCH',
+        monthEn: 'Aug → Sep 1, 2027',
+        monthEt: 'August → 1. september 2027',
+        badgeEn: 'SEP 1 UNI START',
+        badgeEt: '1. SEPT ÜLIKOOLI START',
+        goalEn: 'Register ADHD accommodations early, set up 30-EAP free study plan & launch Year 1 on Sep 1.',
+        goalEt: 'Vormista varakult ATH tugi, pane paika 30 EAP tasuta õppeplaan ja alusta 1.09 1. õppeaastat.',
+        rhythmEn: [
+          'Cyber / Linux (2–3×/wk evenings, 1–2h): set up Ubuntu/Debian Linux VM & terminal workflow.',
+          'Admin (1×/wk): confirm specialneeds@taltech.ee / TÜ counseling, lock 30-EAP ÕIS plan & stabilize wake schedule before Sep 1.'
+        ],
+        rhythmEt: [
+          'Küber / Linux (2–3× nädalas õhtuti, 1–2 h): seadista Ubuntu/Debian Linux VM ja terminali töövoog.',
+          'Admin (1× nädalas): kinnita specialneeds@taltech.ee / TÜ nõustamine, lukusta 30 EAP ÕIS-i plaan ja stabiliseeri öögraafik enne 1.09.'
+        ],
+        tasks: [
+          { id: 'm-aug-1', en: 'Early Aug: Submit ADHD/Terviseportaal docs to TalTech (specialneeds@taltech.ee) or TÜ counseling.', et: 'Aug alguses: Esita ATH/Terviseportaali dokumendid TalTech-i (specialneeds@taltech.ee) või TÜ nõustamisse.' },
+          { id: 'm-aug-2', en: 'Set up Linux VM & clean baseline toolkit before semester start.', et: 'Seadista Linuxi virtuaalmasin ja põhitööriistad enne semestri algust.' },
+          { id: 'm-aug-3', en: 'Late Aug: Attend university orientation week (eelnädal) & lock 30-EAP schedule.', et: 'Aug lõpp: Osale ülikooli eelnädalal ja lukusta 30 EAP tunniplaan.' },
+          { id: 'm-aug-4', en: 'Sep 1, 2027: Begin Year 1 university studies.', et: '1. september 2027: Alusta 1. õppeaastat ülikoolis.' }
+        ],
+        keepEn: 'Consistent daily wake anchor around required sessions.',
+        keepEt: 'Ühtlane ärkamisankur kohustuslike tundide ja eksamite ümber.',
+        lessEn: 'Overloading Semester 1 with extra electives.',
+        lessEt: '1. semestri ülekoormamine lisavalikainetega.'
+      }
+    ];
+
+    // =========================================================
+    // 4. DATA: LAI MATEMAATIKA KURSUSED 1-15
+    // =========================================================
+    const MATH_KURSUSED_15 = [
+      { id: 'K1', code: 'K1', en: 'Real Numbers & Expressions', et: 'Arvuhulgad ja avaldised' },
+      { id: 'K2', code: 'K2', en: 'Equations & Systems of Equations', et: 'Võrrandid ja võrrandisüsteemid' },
+      { id: 'K3', code: 'K3', en: 'Inequalities & Interval Method', et: 'Võrratused ja intervallmeetod' },
+      { id: 'K4', code: 'K4', en: 'Trigonometry I (Angles & Triangle)', et: 'Trigonomeetria I (nurgad ja kolmnurk)' },
+      { id: 'K5', code: 'K5', en: 'Trigonometry II (Functions & Equations)', et: 'Trigonomeetria II (funktsioonid ja võrrandid)' },
+      { id: 'K6', code: 'K6', en: 'Vectors on a Plane & Line Equations', et: 'Vektor tasandil ja sirge võrrand' },
+      { id: 'K7', code: 'K7', en: 'Probability & Combinatorics', et: 'Tõenäosus ja kombinatoorika' },
+      { id: 'K8', code: 'K8', en: 'Descriptive Statistics', et: 'Kirjeldav statistika' },
+      { id: 'K9', code: 'K9', en: 'Functions I (Linear, Quadratic, Power)', et: 'Funktsioonid I (lineaar-, ruut-, astmefunktsioon)' },
+      { id: 'K10', code: 'K10', en: 'Functions II (Exponential & Logarithmic)', et: 'Funktsioonid II (eksponent- ja logaritmfunktsioon)' },
+      { id: 'K11', code: 'K11', en: 'Sequences & Financial Math', et: 'Jadad ja finantsmatemaatika' },
+      { id: 'K12', code: 'K12', en: 'Limit & Derivative of a Function', et: 'Funktsiooni piirväärtus ja tuletis' },
+      { id: 'K13', code: 'K13', en: 'Applications of Derivatives (Extrema)', et: 'Tuletise rakendused (ekstreemumid)' },
+      { id: 'K14', code: 'K14', en: 'Planar Geometry & Circles', et: 'Planimeetria ja ringjoon' },
+      { id: 'K15', code: 'K15', en: 'Stereometry (3D Solids & Cross-Sections)', et: 'Stereomeetria (ruumilised kehad ja lõiked)' }
+    ];
+
+    const STUDY_SUBJECTS = [
+      { id: 'Lai matemaatika', en: 'Broad Math (Lai matemaatika)', et: 'Lai matemaatika', color: 'var(--accent-2)' },
+      { id: 'Eesti keel', en: 'Estonian (Native)', et: 'Eesti keel (emakeelena)', color: 'var(--accent)' },
+      { id: 'TÜ Python MOOC', en: 'TÜ Python MOOC', et: 'TÜ Python MOOC', color: 'var(--accent-3)' },
+      { id: 'Küber / Linux', en: 'Cyber / TryHackMe / Linux', et: 'Küber / TryHackMe / Linux', color: '#10b981' },
+      { id: 'PERG / Praktika', en: 'PERG / 16h Volunteering', et: 'PERG / 16h Praktika', color: '#f59e0b' }
+    ];
+
+    // =========================================================
+    // 5. DATA: WEEKLY PLANNER CATEGORIES & DEFAULT BLOCKS
+    // =========================================================
+    const WEEKLY_DAYS = [
+      { id: 'MON', en: 'Mon', fullEn: 'Monday', et: 'E', fullEt: 'Esmaspäev' },
+      { id: 'TUE', en: 'Tue', fullEn: 'Tuesday', et: 'T', fullEt: 'Teisipäev' },
+      { id: 'WED', en: 'Wed', fullEn: 'Wednesday', et: 'K', fullEt: 'Kolmapäev' },
+      { id: 'THU', en: 'Thu', fullEn: 'Thursday', et: 'N', fullEt: 'Neljapäev' },
+      { id: 'FRI', en: 'Fri', fullEn: 'Friday', et: 'R', fullEt: 'Reede' },
+      { id: 'SAT', en: 'Sat', fullEn: 'Saturday', et: 'L', fullEt: 'Laupäev' },
+      { id: 'SUN', en: 'Sun', fullEn: 'Sunday', et: 'P', fullEt: 'Pühapäev' }
+    ];
+
+    const WEEKLY_CATS = {
+      MATH: { en: 'Broad Math', et: 'Lai matemaatika', color: 'var(--accent-2)' },
+      EST: { en: 'Estonian', et: 'Eesti keel', color: 'var(--accent)' },
+      MOOC: { en: 'TÜ Python MOOC', et: 'TÜ Python MOOC', color: 'var(--accent-3)' },
+      TECH: { en: 'Cyber / Linux', et: 'Küber / Linux', color: '#10b981' },
+      PERG: { en: 'PERG / 16h Vol.', et: 'PERG / 16h Praktika', color: '#f59e0b' }
+    };
+
+    const WEEKLY_PHASES = [
+      {
+        id: 'p1_dec_mock',
+        until: '2026-12-17',
+        en: 'Phase 1 · Dec Sprint (Until Dec 17 Estonian Mock)',
+        et: 'Faas 1 · Dets sprint (kuni 17.12 eesti keele proovieksamini)',
+        descEn: 'Focused on the Dec 17 Estonian mock exam, mapping K1–K15 math gaps, and booking 16h volunteering.',
+        descEt: 'Fookus 17.12 eesti keele proovieksamil, K1–K15 matemaatika lünkade kaardistamisel ja 16h praktika broneerimisel.',
+        blocks: [
+          { id: 'wk-p1-1', day: 'MON', cat: 'EST', startDate: '2026-12-01', en: 'Full timed lugemisosa (40 pts) + Harno key review', et: 'Täismahus lugemisosa (40 p) + Harno võtme võrdlus' },
+          { id: 'wk-p1-2', day: 'TUE', cat: 'EST', startDate: '2026-12-01', en: '400-word practice kirjand + ÕS 2026 check', et: '400-sõnaline proovikirjand + ÕS 2026 kontroll' },
+          { id: 'wk-p1-3', day: 'WED', cat: 'MATH', startDate: '2026-12-01', en: '1 past Harno exam section-by-section (flag K1–K15 gaps)', et: '1 vana Harno eksam osade kaupa (märgi K1–K15 lüngad)' },
+          { id: 'wk-p1-4', day: 'THU', cat: 'PERG', startDate: '2026-12-01', en: 'Book 16h kogukonnapraktika placement & shifts', et: 'Broneeri 16h kogukonnapraktika koht ja vahetused' },
+          { id: 'wk-p1-5', day: 'FRI', cat: 'EST', startDate: '2026-12-01', en: 'Final polish before Dec 17 mock (example bank + structure)', et: 'Viimane lihv enne 17.12 proovieksamit (näitepank + struktuur)' },
+          { id: 'wk-p1-6', day: 'SAT', cat: 'MATH', startDate: '2026-12-01', en: 'Log weak K1–K15 topics + review official valemileht', et: 'Kaardista nõrgad K1–K15 teemad + vaata üle valemileht' }
+        ]
+      },
+      {
+        id: 'p2_jan_mar',
+        until: '2027-03-10',
+        en: 'Phase 2 · Winter Foundation (Dec 18 – Mar 10 Math Mock)',
+        et: 'Faas 2 · Talvefaas (18.12 – 10.03 matemaatika proovieksam)',
+        descEn: 'Patching K1–K15 math gaps, steady Estonian practice, finishing 16h volunteering before Mar 8, and TÜ Python MOOC from Jan 25.',
+        descEt: 'K1–K15 matemaatika lünkade parandus, stabiilne eesti keel, 16h praktika enne 8.03 ja TÜ Python MOOC alates 25.01.',
+        blocks: [
+          { id: 'wk-p2-1', day: 'MON', cat: 'MATH', startDate: '2026-12-18', en: 'Patch 1 gap course (K1–K15) + error log', et: 'Paranda 1 lünk-kursus (K1–K15) + vigade logi' },
+          { id: 'wk-p2-2', day: 'TUE', cat: 'EST', startDate: '2026-12-18', en: 'Timed lugemisosa (40 pts) + save 2 opinion articles', et: 'Ajastatud lugemisosa (40 p) + 2 arvamusartiklit näitepanka' },
+          { id: 'wk-p2-3', day: 'WED', cat: 'MATH', startDate: '2026-12-18', en: 'Part I speed drill with valemileht (target 42–48/50)', et: 'I osa kiirustreening valemilehega (siht 42–48/50 p)' },
+          { id: 'wk-p2-4', day: 'THU', cat: 'PERG', startDate: '2026-12-18', en: '16h kogukonnapraktika shift (finish before Mar 8)', et: '16h kogukonnapraktika vahetus (lõpeta enne 8. märtsi)' },
+          { id: 'wk-p2-5', day: 'FRI', cat: 'EST', startDate: '2026-12-18', en: 'Bi-weekly 400-word kirjand for teacher feedback + ÕS', et: 'Üle nädala 400-sõnaline kirjand õpetajale + ÕS 2026' },
+          { id: 'wk-p2-6', day: 'SAT', cat: 'MOOC', startDate: '2027-01-25', en: 'TÜ Python MOOC weekly tasks + quiz (aim ≥90%)', et: 'TÜ Pythoni MOOC-i nädalaülesanded + test (siht ≥90%)' },
+          { id: 'wk-p2-7', day: 'SUN', cat: 'MATH', startDate: '2026-12-18', en: 'Re-solve missed math problems from the week ([A]/[B]/[C])', et: 'Lahenda uuesti nädala jooksul eksitud ülesanded ([A]/[B]/[C])' }
+        ]
+      },
+      {
+        id: 'p3_est_sprint',
+        until: '2027-04-12',
+        en: 'Phase 3 · Estonian Final Sprint (Mar 11 – Apr 12 Exam)',
+        et: 'Faas 3 · Eesti keele lõpuspurt (11.03 – 12.04 riigieksam)',
+        descEn: 'Estonian becomes top priority until April 12, while locking TÜ Python MOOC (closes Apr 11) and fixing Mar 10 math mock errors.',
+        descEt: 'Eesti keel on põhiprioriteet kuni 12.04 eksamini; samal ajal lukustad Pythoni MOOC-i (lõpp 11.04) ja 10.03 matemaatika vead.',
+        blocks: [
+          { id: 'wk-p3-1', day: 'MON', cat: 'EST', startDate: '2027-03-11', en: 'Full timed lugemisosa (40 pts) + Harno key comparison', et: 'Täismahus lugemisosa (40 p) + Harno võtme võrdlus' },
+          { id: 'wk-p3-2', day: 'TUE', cat: 'MATH', startDate: '2027-03-11', en: 'Patch Mar 10 math mock errors (K1–K15)', et: 'Paranda 10.03 matemaatika proovieksami vead (K1–K15)' },
+          { id: 'wk-p3-3', day: 'WED', cat: 'EST', startDate: '2027-03-11', en: 'Timed 400-word kirjand (Väide–Selgitus–Näide–Link)', et: 'Ajastatud 400-sõnaline kirjand (Väide–Selgitus–Näide–Link)' },
+          { id: 'wk-p3-4', day: 'THU', cat: 'MOOC', startDate: '2027-03-11', en: 'TÜ Python MOOC final project & tests (due Apr 11)', et: 'TÜ Pythoni MOOC-i lõpuprojekt ja testid (tähtaeg 11.04)' },
+          { id: 'wk-p3-5', day: 'FRI', cat: 'EST', startDate: '2027-03-11', en: 'Review 6-topic example bank + ÕS 2026 spelling drills', et: '6 teema näitepanga kordamine + ÕS 2026 õigekirja kontroll' },
+          { id: 'wk-p3-6', day: 'SAT', cat: 'MATH', startDate: '2027-03-11', en: '1 timed exam section with valemileht (keep sharpness)', et: '1 ajastatud eksamiosa valemilehega (hoia vormi)' }
+        ]
+      },
+      {
+        id: 'p4_math_100',
+        until: '2027-05-19',
+        en: 'Phase 4 · 100% Broad Math Sprint (Apr 13 – May 19 Exam)',
+        et: 'Faas 4 · 100% Lai matemaatika (13.04 – 19.05 riigieksam)',
+        descEn: 'Estonian exam is finished (0h!). All exam energy goes into full Harno Part I (120m) & Part II (150m) simulations.',
+        descEt: 'Eesti keele eksam on tehtud (0h!). Kogu energia läheb Harno I (120m) ja II (150m) osa täissimulatsioonidele.',
+        blocks: [
+          { id: 'wk-p4-1', day: 'MON', cat: 'MATH', startDate: '2027-04-13', en: 'Full timed Harno Part I simulation (120 min, valemileht)', et: 'Täismahus Harno I osa simulatsioon (120 min, valemileht)' },
+          { id: 'wk-p4-2', day: 'TUE', cat: 'MATH', startDate: '2027-04-13', en: '[A]/[B]/[C] error log review + GeoGebra verification', et: '[A]/[B]/[C] vigade logi analüüs + GeoGebra kontroll' },
+          { id: 'wk-p4-3', day: 'WED', cat: 'MATH', startDate: '2027-04-13', en: 'Full timed Harno Part II simulation (150 min)', et: 'Täismahus Harno II osa simulatsioon (150 min)' },
+          { id: 'wk-p4-4', day: 'FRI', cat: 'MATH', startDate: '2027-04-13', en: 'Drill high-yield Part II topics (derivatives, 3D, trig)', et: 'Harjuta II osa põhiteemasid (tuletis, stereomeetria, trig)' },
+          { id: 'wk-p4-5', day: 'SAT', cat: 'MATH', startDate: '2027-04-13', en: 'Full-length exam simulation (Part I + Part II)', et: 'Täispikk eksamisimulatsioon (I + II osa ajapiiranguga)' },
+          { id: 'wk-p4-6', day: 'SUN', cat: 'PERG', startDate: '2027-04-13', en: 'Draft PERG küpsuseksam slides (due May 28)', et: 'Koosta PERG-i küpsuseksami slaidide mustand (tähtaeg 28.05)' }
+        ]
+      },
+      {
+        id: 'p5_kypsus_sais',
+        until: '2027-06-30',
+        en: 'Phase 5 · Küpsuseksam, Graduation & SAIS (May 20 – Jun 30)',
+        et: 'Faas 5 · Küpsuseksam, lõpetamine ja SAIS (20.05 – 30.06)',
+        descEn: 'State exams are done! Focus on PERG küpsuseksam, June 20 graduation, SAIS applications, and optional Jun 29–30 TalTech retakes.',
+        descEt: 'Riigieksamid on tehtud! Fookus küpsuseksamil, 20.06 lõpetamisel, SAIS-i avaldustel ja vajadusel 29.–30.06 TalTechi katsetel.',
+        blocks: [
+          { id: 'wk-p5-1', day: 'MON', cat: 'PERG', startDate: '2027-05-20', en: 'Rehearse 10–12 min PERG küpsuseksam presentation', et: 'Harjuta 10–12 min PERG-i küpsuseksami esitlust' },
+          { id: 'wk-p5-2', day: 'WED', cat: 'PERG', startDate: '2027-05-20', en: 'Practice küpsuseksam Q&A defense + finish külalisloengud', et: 'Harjuta küpsuseksami küsimusi + vormista külalisloengud' },
+          { id: 'wk-p5-3', day: 'FRI', cat: 'PERG', startDate: '2027-05-20', en: 'Check EIS scores (Jun 16) & SAIS applications (Jun 15–29)', et: 'Kontrolli EIS-i tulemusi (16.06) ja SAIS-i avaldusi (15.–29.06)' },
+          { id: 'wk-p5-4', day: 'SAT', cat: 'TECH', startDate: '2027-05-20', en: 'Low-pressure TryHackMe Pre-Security intro', et: 'Rahulikus tempos TryHackMe Pre-Security sissejuhatus' }
+        ]
+      },
+      {
+        id: 'p6_summer_tech',
+        until: '2027-09-30',
+        en: 'Phase 6 · Summer Cyber / Linux & Uni Launch (Jul 1 – Sep 1)',
+        et: 'Faas 6 · Suvine küber / Linux ja ülikooli start (01.07 – 01.09)',
+        descEn: 'Confirm binding SAIS seat by Jul 14, register ADHD accommodations in August, and build evening Linux & Python habits.',
+        descEt: 'Kinnita SAIS-is õppekoht hiljemalt 14.07, vormista augustis ATH tugi ja harjuta õhtuti Linuxit ja Pythonit.',
+        blocks: [
+          { id: 'wk-p6-1', day: 'MON', cat: 'TECH', startDate: '2027-07-01', en: 'TryHackMe Pre-Security rooms (1–2h evening session)', et: 'TryHackMe Pre-Security laborid (1–2h õhtune sessioon)' },
+          { id: 'wk-p6-2', day: 'WED', cat: 'TECH', startDate: '2027-07-01', en: 'OverTheWire Bandit (SSH & Linux command line)', et: 'OverTheWire Bandit (SSH ja Linuxi käsurida)' },
+          { id: 'wk-p6-3', day: 'FRI', cat: 'PERG', startDate: '2027-07-01', en: 'Uni admin: SAIS lock (Jul 14), ADHD docs & 30-EAP ÕIS plan', et: 'Ülikooli admin: SAIS kinnitus (14.07), ATH tugi ja 30 EAP ÕIS plaan' },
+          { id: 'wk-p6-4', day: 'SAT', cat: 'MOOC', startDate: '2027-07-01', en: 'Build small Python CLI scripts & push to GitHub', et: 'Kirjuta väikeseid Pythoni käsurea-skripte ja lae GitHubi' }
+        ]
+      }
+    ];
+
+    function getActiveWeeklyPhase(todayISO) {
+      if (state.weeklyPhaseOverride && state.weeklyPhaseOverride !== 'AUTO') {
+        const found = WEEKLY_PHASES.find(p => p.id === state.weeklyPhaseOverride);
+        if (found) return found;
+      }
+      for (const p of WEEKLY_PHASES) {
+        if (todayISO <= p.until) return p;
+      }
+      return WEEKLY_PHASES[WEEKLY_PHASES.length - 1];
+    }
+
+    // =========================================================
+    // 6. STATE MANAGEMENT (localStorage)
+    // =========================================================
+    const STORAGE_KEY = 'perg_2027_cmd_v5';
+
+    function createDefaultState() {
+      return {
+        lang: 'et',
+        activeTab: 'tab-monthly',
+        theme: {
+          mode: 'dark',
+          bgPresetId: 'obsidian',
+          bgHex: '#090d14',
+          texture: 'aurora',
+          accentPresetId: 'hot-magenta',
+          accent1: '#f43f8e',
+          accent2: '#38bdf8',
+          accent3: '#8b5cf6'
+        },
+        checked: {},
+        monthCustomTasks: {},
+        studiedDays: [],
+        studyLogs: [],
+        kursusStatus: {},
+        kursusNotes: {},
+        guestLectures: { done: 0, target: 9 },
+        weeklyPhaseOverride: 'AUTO',
+        weeklyCustomBlocks: [],
+        weeklyDeletedIds: [],
+        weeklyDayOverrides: {},
+        weeklyChecked: {},
+        hideUnstartedWeekly: true
+      };
+    }
+
+    let state = loadSavedState();
+
+    function loadSavedState() {
+      const base = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('perg_2027_command_center_v5') || localStorage.getItem('perg_2027_command_center_v4');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ...base,
+            ...parsed,
+            lang: parsed.lang === 'en' ? 'en' : 'et',
+            theme: { ...base.theme, ...(parsed.theme || {}) },
+            checked: parsed.checked || {},
+            monthCustomTasks: parsed.monthCustomTasks || {},
+            studiedDays: Array.isArray(parsed.studiedDays) ? parsed.studiedDays : [],
+            studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+            kursusStatus: parsed.kursusStatus || {},
+            kursusNotes: parsed.kursusNotes || {},
+            guestLectures: {
+              done: Number(parsed.guestLectures?.done) || 0,
+              target: Math.max(1, Number(parsed.guestLectures?.target) || 9)
+            },
+            weeklyPhaseOverride: parsed.weeklyPhaseOverride || 'AUTO',
+            weeklyCustomBlocks: Array.isArray(parsed.weeklyCustomBlocks) ? parsed.weeklyCustomBlocks : [],
+            weeklyDeletedIds: Array.isArray(parsed.weeklyDeletedIds) ? parsed.weeklyDeletedIds : [],
+            weeklyDayOverrides: parsed.weeklyDayOverrides || {},
+            weeklyChecked: parsed.weeklyChecked || {},
+            hideUnstartedWeekly: parsed.hideUnstartedWeekly !== undefined ? !!parsed.hideUnstartedWeekly : true
+          };
+        }
+      } catch (e) {}
+      return base;
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    // Transient UI state
+    let monthPhaseFilter = 'ALL';
+    let hideCompletedMonthly = false;
+    let kursusFilter = 'ALL';
+    let selectedHeatmapDay = getLocalTodayISO();
+    let weeklyCatFilter = 'ALL';
+    let selectedNewBlockDays = ['MON'];
+
+    // Stopwatch runtime state
+    let timerInterval = null;
+    let timerElapsedSeconds = 0;
+    let timerRunning = false;
+
+    // =========================================================
+    // 7. THEME & APPEARANCE ENGINE
+    // =========================================================
+    function applyTheme() {
+      const t = state.theme;
+      const root = document.documentElement;
+      root.style.setProperty('--accent', t.accent1);
+      root.style.setProperty('--accent-2', t.accent2);
+      root.style.setProperty('--accent-3', t.accent3);
+      root.style.setProperty('--bg-base', t.bgHex);
+
+      if (t.mode === 'light') {
+        document.body.classList.add('light-theme');
+        root.classList.remove('dark');
+        root.style.setProperty('--bg-surface', `color-mix(in srgb, ${t.bgHex} 32%, white 68%)`);
+        root.style.setProperty('--bg-card-bottom', `color-mix(in srgb, ${t.bgHex} 56%, white 44%)`);
+        root.style.setProperty('--bg-inner', `color-mix(in srgb, ${t.bgHex} 74%, white 26%)`);
+        root.style.setProperty('--border-card', `color-mix(in srgb, ${t.bgHex} 74%, color-mix(in srgb, black 18%, ${t.accent2} 10%))`);
+      } else {
+        document.body.classList.remove('light-theme');
+        root.classList.add('dark');
+        root.style.setProperty('--bg-surface', `color-mix(in srgb, ${t.bgHex} 80%, color-mix(in srgb, white 12%, ${t.accent3} 8%))`);
+        root.style.setProperty('--bg-card-bottom', `color-mix(in srgb, ${t.bgHex} 90%, color-mix(in srgb, white 7%, ${t.accent2} 5%))`);
+        root.style.setProperty('--bg-inner', `color-mix(in srgb, ${t.bgHex} 88%, black 12%)`);
+        root.style.setProperty('--border-card', `color-mix(in srgb, ${t.bgHex} 68%, color-mix(in srgb, white 22%, ${t.accent2} 12%))`);
+      }
+
+      const ambient = document.getElementById('ambient-bg-layer');
+      if (ambient) {
+        ambient.className = 'ambient-overlay';
+        if (t.texture === 'aurora') ambient.classList.add('ambient-aurora');
+        else if (t.texture === 'grid') ambient.classList.add('ambient-grid');
+        else if (t.texture === 'dots') ambient.classList.add('ambient-dots');
+      }
+
+      const bgPicker = document.getElementById('custom-bg-picker');
+      if (bgPicker) bgPicker.value = t.bgHex;
+      const p1 = document.getElementById('picker-accent-1');
+      const p2 = document.getElementById('picker-accent-2');
+      const p3 = document.getElementById('picker-accent-3');
+      if (p1) p1.value = t.accent1;
+      if (p2) p2.value = t.accent2;
+      if (p3) p3.value = t.accent3;
+
+      renderAppearanceControls();
+    }
+
+    function renderAppearanceControls() {
+      const isEt = state.lang === 'et';
+      const t = state.theme;
+
+      const darkBtn = document.getElementById('mode-dark-btn');
+      const lightBtn = document.getElementById('mode-light-btn');
+      if (darkBtn) darkBtn.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-mono border cursor-pointer ${t.mode === 'dark' ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-header-btn text-muted-dyn'}`;
+      if (lightBtn) lightBtn.className = `px-2.5 py-1.5 rounded-lg text-[11px] font-mono border cursor-pointer ${t.mode === 'light' ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-header-btn text-muted-dyn'}`;
+
+      const bgGrid = document.getElementById('bg-presets-grid');
+      if (bgGrid) {
+        bgGrid.innerHTML = BG_PRESETS.map(p => {
+          const active = t.bgPresetId === p.id;
+          return `
+            <button type="button" data-action="bg-preset" data-id="${p.id}" class="flex items-center gap-2 p-2 rounded-xl border text-left transition cursor-pointer ${active ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-inner-box body-dyn hover:border-slate-500'}">
+              <span class="w-4 h-4 rounded-full border border-slate-500 shrink-0" style="background-color: ${p.hex};"></span>
+              <span class="text-xs font-mono truncate">${isEt ? p.et : p.en}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      const texGroup = document.getElementById('texture-buttons-group');
+      if (texGroup) {
+        texGroup.innerHTML = TEXTURE_OPTIONS.map(tx => {
+          const active = t.texture === tx.id;
+          return `<button type="button" data-action="texture-preset" data-id="${tx.id}" class="px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${active ? 'theme-accent2-bg-soft theme-accent2-text font-bold' : 'theme-header-btn text-muted-dyn'}">${isEt ? tx.et : tx.en}</button>`;
+        }).join('');
+      }
+
+      const accGrid = document.getElementById('accent-presets-grid');
+      if (accGrid) {
+        accGrid.innerHTML = ACCENT_PRESETS.map(ap => {
+          const active = t.accentPresetId === ap.id;
+          return `
+            <button type="button" data-action="accent-preset" data-id="${ap.id}" class="flex items-center gap-1.5 p-2 rounded-xl border text-left transition cursor-pointer ${active ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-inner-box body-dyn hover:border-slate-500'}">
+              <span class="flex -space-x-1 shrink-0">
+                <span class="w-3 h-3 rounded-full" style="background:${ap.a1}"></span>
+                <span class="w-3 h-3 rounded-full" style="background:${ap.a2}"></span>
+                <span class="w-3 h-3 rounded-full" style="background:${ap.a3}"></span>
+              </span>
+              <span class="text-[11px] font-mono truncate">${isEt ? ap.et : ap.en}</span>
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================
+    // 8. UNIFIED STUDIED DAYS & STREAK ENGINE (LIVE new Date())
+    // =========================================================
+    function getUnifiedStudiedDaySet() {
+      const set = new Set(state.studiedDays || []);
+      (state.studyLogs || []).forEach(log => {
+        if (log && log.date) set.add(log.date);
+      });
+      return set;
+    }
+
+    function computeStreakStats(daySet) {
+      const todayISO = getLocalTodayISO();
+      const activeDays = daySet.size;
+      let currentStreak = 0;
+
+      let cursor = daySet.has(todayISO) ? todayISO : addDaysISO(todayISO, -1);
+      while (daySet.has(cursor)) {
+        currentStreak++;
+        cursor = addDaysISO(cursor, -1);
+      }
+
+      return { activeDays, currentStreak };
+    }
+
+    function toggleDateStudied(isoDate) {
+      if (!isoDate) return;
+      const idx = state.studiedDays.indexOf(isoDate);
+      if (idx >= 0) {
+        state.studiedDays.splice(idx, 1);
+      } else {
+        state.studiedDays.push(isoDate);
+      }
+      selectedHeatmapDay = isoDate;
+      saveState();
+      updateGlobalProgress();
+      renderStudyTab();
+    }
+
+    function updateGlobalProgress() {
+      const isEt = state.lang === 'et';
+      const todayISO = getLocalTodayISO();
+      const daySet = getUnifiedStudiedDaySet();
+      const { activeDays, currentStreak } = computeStreakStats(daySet);
+
+      document.getElementById('top-study-days-count').textContent = String(activeDays);
+      document.getElementById('top-study-streak-mini').textContent = isEt ? `${currentStreak}p seeria` : `${currentStreak}d streak`;
+
+      const todayMarked = daySet.has(todayISO);
+      const topBtn = document.getElementById('btn-mark-today-top');
+      if (topBtn) {
+        topBtn.textContent = todayMarked
+          ? (isEt ? 'Täna tehtud ✓' : 'Today Done ✓')
+          : (isEt ? '+ Märgi täna' : '+ Mark Today');
+      }
+
+      const pergIds = ['perg-16h', 'perg-kypsus', 'perg-eis'];
+      const mIds = MONTHLY_PLAN.flatMap(m => [
+        ...m.tasks.map(t => t.id),
+        ...((state.monthCustomTasks && state.monthCustomTasks[m.id]) || [])
+          .filter(c => c.kind !== 'note')
+          .map(c => c.id)
+      ]);
+      const allIds = [...pergIds, ...mIds];
+      const done = allIds.filter(id => state.checked[id]).length;
+      const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
+
+      document.getElementById('global-progress-pct').textContent = `${pct}%`;
+      document.getElementById('global-progress-count').textContent = `${done}/${allIds.length}`;
+      document.getElementById('global-progress-bar').style.width = `${pct}%`;
+    }
+
+    // =========================================================
+    // 9. TAB 01: MONTHLY PLAN + KÜLALISLOENGUD + CUSTOM ITEMS
+    // =========================================================
+    function renderGuestLecturesBar() {
+      const isEt = state.lang === 'et';
+      const done = Math.max(0, Number(state.guestLectures.done) || 0);
+      const target = Math.max(1, Number(state.guestLectures.target) || 9);
+
+      document.getElementById('lbl-guest-lectures-title').textContent = isEt
+        ? 'Külalisloengud (PERG arvestus)'
+        : 'Guest Lectures (PERG Requirement)';
+      document.getElementById('guest-lectures-badge').textContent = isEt
+        ? `${done} / ${target} loengut`
+        : `${done} / ${target} lectures`;
+      document.getElementById('lbl-guest-target').textContent = isEt ? 'Siht:' : 'Target:';
+      const inp = document.getElementById('guest-target-input');
+      if (inp && document.activeElement !== inp) inp.value = target;
+    }
+
+    function renderMonthlyTab() {
+      const isEt = state.lang === 'et';
+      renderGuestLecturesBar();
+
+      const activeMonthId = getCurrentActiveMonthCardId();
+      const phases = [
+        { id: 'ALL', en: 'All Months (Dec–Sep 1)', et: 'Kõik kuud (dets–1. sept)' },
+        { id: 'FOUNDATION', en: 'Dec–Feb Foundation', et: 'Dets–veeb baas' },
+        { id: 'EXAMS', en: 'Mar–May Exams', et: 'Märts–mai eksamid' },
+        { id: 'LAUNCH', en: 'Jun–Sep Launch', et: 'Juuni–sept start' }
+      ];
+
+      document.getElementById('month-filters').innerHTML = phases.map(p => {
+        const active = monthPhaseFilter === p.id;
+        return `<button type="button" data-action="month-phase" data-phase="${p.id}" class="px-3 py-1.5 rounded-lg text-xs font-mono border transition cursor-pointer ${active ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-header-btn text-muted-dyn'}">${isEt ? p.et : p.en}</button>`;
+      }).join('');
+
+      document.getElementById('btn-jump-current-month').textContent = isEt ? '↓ Hüppa praegusele kuule' : '↓ Jump to Current Month';
+      document.getElementById('lbl-hide-completed').textContent = isEt ? 'Peida tehtud' : 'Hide completed';
+      document.getElementById('hide-completed-toggle').checked = hideCompletedMonthly;
+
+      const list = monthPhaseFilter === 'ALL'
+        ? MONTHLY_PLAN
+        : MONTHLY_PLAN.filter(m => m.phase === monthPhaseFilter);
+
+      document.getElementById('month-cards-container').innerHTML = list.map(m => {
+        const isCurrentMonth = m.id === activeMonthId;
+        const customItems = (state.monthCustomTasks && state.monthCustomTasks[m.id]) || [];
+        const checkableItems = [
+          ...m.tasks.map(t => ({ id: t.id, label: isEt ? t.et : t.en, custom: false, kind: 'task' })),
+          ...customItems.filter(c => c.kind !== 'note').map(c => ({ id: c.id, label: c.text, custom: true, kind: 'task' }))
+        ];
+        const noteItems = customItems.filter(c => c.kind === 'note');
+        const doneCount = checkableItems.filter(t => state.checked[t.id]).length;
+        const visibleTasks = hideCompletedMonthly ? checkableItems.filter(t => !state.checked[t.id]) : checkableItems;
+        const rhythm = isEt ? m.rhythmEt : m.rhythmEn;
+
+        return `
+          <article id="month-card-${m.id}" class="glass-card rounded-2xl p-4 sm:p-5 flex flex-col justify-between ${isCurrentMonth ? 'current-month-ring' : ''}">
+            <div>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="heading-dyn text-base sm:text-lg font-extrabold text-white">${isEt ? m.monthEt : m.monthEn}</span>
+                  <span class="text-[11px] font-mono px-2 py-0.5 rounded border theme-accent3-bg-soft theme-accent3-text">${isEt ? m.badgeEt : m.badgeEn}</span>
+                  ${isCurrentMonth ? `<span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded border theme-accent-bg-soft theme-accent-text">${isEt ? 'PRAEGUNE KUU' : 'CURRENT MONTH'}</span>` : ''}
+                </div>
+                <span class="text-xs font-mono text-muted-dyn">${doneCount}/${checkableItems.length}</span>
+              </div>
+
+              <!-- Monthly Goal -->
+              <div class="theme-inner-box mt-3 p-3 rounded-xl">
+                <div class="text-[10px] font-mono uppercase theme-accent2-text font-bold">${isEt ? 'Kuu eesmärk' : 'Monthly Goal'}</div>
+                <p class="body-dyn text-xs sm:text-sm font-medium mt-0.5">${isEt ? m.goalEt : m.goalEn}</p>
+              </div>
+
+              <!-- Phase-Evolving Weekly Rhythm -->
+              <div class="mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
+                <div class="text-[10px] font-mono font-bold uppercase text-amber-300">${isEt ? '↻ Selle faasi nädalarütm' : '↻ Phase-Evolving Weekly Rhythm'}</div>
+                <ul class="mt-1.5 space-y-1 text-xs body-dyn">
+                  ${rhythm.map(r => `<li class="flex gap-1.5"><span class="text-amber-400 font-mono">•</span><span>${escapeHtml(r)}</span></li>`).join('')}
+                </ul>
+              </div>
+
+              <!-- Checkable Tasks (Built-in + User Custom Tasks) -->
+              <ul class="mt-3.5 space-y-2">
+                ${visibleTasks.length === 0
+                  ? `<li class="text-xs font-mono text-emerald-400 py-1">${isEt ? 'Kõik ülesanded tehtud ✓' : 'All tasks completed ✓'}</li>`
+                  : visibleTasks.map(t => {
+                      const ch = !!state.checked[t.id];
+                      return `
+                        <li class="flex items-start justify-between gap-2">
+                          <div class="flex items-start gap-2.5">
+                            <input type="checkbox" id="${t.id}" data-action="toggle-check" data-id="${t.id}" ${ch ? 'checked' : ''} class="custom-checkbox mt-0.5" />
+                            <label for="${t.id}" class="text-xs sm:text-sm leading-snug cursor-pointer select-none ${ch ? 'line-through text-muted-dyn' : 'body-dyn'}">${escapeHtml(t.label)}</label>
+                          </div>
+                          ${t.custom ? `<button type="button" data-action="del-month-item" data-month="${m.id}" data-id="${t.id}" title="${isEt ? 'Kustuta' : 'Delete'}" class="text-xs font-mono text-muted-dyn hover:text-rose-400 px-1 shrink-0 cursor-pointer">✕</button>` : ''}
+                        </li>
+                      `;
+                    }).join('')
+                }
+              </ul>
+
+              <!-- Custom User Notes on This Month -->
+              ${noteItems.length > 0 ? `
+                <div class="mt-3 space-y-1.5">
+                  ${noteItems.map(n => `
+                    <div class="flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-lg border theme-accent2-bg-soft text-xs">
+                      <span class="body-dyn"><strong class="font-mono theme-accent2-text">${isEt ? 'Märge:' : 'Note:'}</strong> ${escapeHtml(n.text)}</span>
+                      <button type="button" data-action="del-month-item" data-month="${m.id}" data-id="${n.id}" class="text-xs font-mono text-muted-dyn hover:text-rose-400 px-1 shrink-0 cursor-pointer">✕</button>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Add Custom Item / Note Form -->
+              <form data-action="add-month-item-form" data-month="${m.id}" class="mt-3 flex items-center gap-1.5">
+                <select name="kind" class="theme-inner-box rounded-lg px-2 py-1.5 text-[11px] font-mono text-slate-200 outline-none shrink-0">
+                  <option value="task">${isEt ? 'Ülesanne' : 'Task'}</option>
+                  <option value="note">${isEt ? 'Märge' : 'Note'}</option>
+                </select>
+                <input
+                  name="text"
+                  type="text"
+                  required
+                  placeholder="${isEt ? 'Lisa oma punkt või märge...' : 'Add custom item or note...'}"
+                  class="theme-inner-box flex-1 min-w-0 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none"
+                />
+                <button type="submit" class="px-2.5 py-1.5 rounded-lg border theme-accent2-bg-soft theme-accent2-text text-xs font-mono font-bold hover:brightness-110 transition shrink-0 cursor-pointer">
+                  + ${isEt ? 'Lisa' : 'Add'}
+                </button>
+              </form>
+            </div>
+
+            <!-- Keep Doing vs Do Less -->
+            <div class="mt-4 pt-3.5 border-t grid grid-cols-1 sm:grid-cols-2 gap-2.5" style="border-color: var(--border-card);">
+              <div class="p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+                <div class="text-[10px] font-mono font-bold uppercase text-emerald-400">${isEt ? '✓ Jätka' : '✓ Keep Doing'}</div>
+                <p class="text-xs body-dyn mt-0.5">${isEt ? m.keepEt : m.keepEn}</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/25">
+                <div class="text-[10px] font-mono font-bold uppercase text-rose-400">${isEt ? '✕ Tee vähem' : '✕ Do Less'}</div>
+                <p class="text-xs body-dyn mt-0.5">${isEt ? m.lessEt : m.lessEn}</p>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 10. TAB 02: STUDY TRACKER (STOPWATCH, LOGS, HEATMAP, K1-15, GUIDES)
+    // =========================================================
+    function formatStopwatch(totalSec) {
+      const hrs = Math.floor(totalSec / 3600);
+      const mins = Math.floor((totalSec % 3600) / 60);
+      const secs = totalSec % 60;
+      return [hrs, mins, secs].map(n => String(n).padStart(2, '0')).join(':');
+    }
+
+    function renderStopwatchDisplay() {
+      const disp = document.getElementById('timer-display');
+      if (disp) disp.textContent = formatStopwatch(timerElapsedSeconds);
+    }
+
+    function startStopwatch() {
+      if (timerRunning) return;
+      timerRunning = true;
+      timerInterval = setInterval(() => {
+        timerElapsedSeconds++;
+        renderStopwatchDisplay();
+      }, 1000);
+    }
+
+    function pauseStopwatch() {
+      timerRunning = false;
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function resetStopwatch() {
+      pauseStopwatch();
+      timerElapsedSeconds = 0;
+      renderStopwatchDisplay();
+    }
+
+    function saveStopwatchSession() {
+      const isEt = state.lang === 'et';
+      if (timerElapsedSeconds <= 0) {
+        showStatusBanner(isEt ? 'Käivita stopper enne sessiooni salvestamist.' : 'Start the stopwatch before logging a session.');
+        return;
+      }
+      const mins = Math.max(1, Math.round(timerElapsedSeconds / 60));
+      const subj = document.getElementById('timer-subject-select').value || 'Lai matemaatika';
+      const noteInput = document.getElementById('timer-note-input');
+      const note = (noteInput.value || '').trim() || (isEt ? 'Stopperi sessioon' : 'Stopwatch session');
+      const todayISO = getLocalTodayISO();
+
+      state.studyLogs.unshift({
+        id: `log-${Date.now()}`,
+        subject: subj,
+        date: todayISO,
+        minutes: mins,
+        note
+      });
+      if (!state.studiedDays.includes(todayISO)) {
+        state.studiedDays.push(todayISO);
+      }
+
+      noteInput.value = '';
+      resetStopwatch();
+      saveState();
+      updateGlobalProgress();
+      renderStudyTab();
+      showStatusBanner(isEt ? `Salvestatud ${mins} min (${subj})!` : `Logged ${mins} min (${subj})!`);
+    }
+
+    function renderStudyTab() {
+      const isEt = state.lang === 'et';
+      const todayISO = getLocalTodayISO();
+      const daySet = getUnifiedStudiedDaySet();
+      const { activeDays, currentStreak } = computeStreakStats(daySet);
+
+      // Compute hours per subject
+      const totalsBySubject = {};
+      STUDY_SUBJECTS.forEach(s => { totalsBySubject[s.id] = 0; });
+      let totalMinutes = 0;
+      (state.studyLogs || []).forEach(l => {
+        const mins = Number(l.minutes) || 0;
+        totalMinutes += mins;
+        if (totalsBySubject[l.subject] === undefined) totalsBySubject[l.subject] = 0;
+        totalsBySubject[l.subject] += mins;
+      });
+
+      const totalHours = totalMinutes / 60;
+      const mathHours = (totalsBySubject['Lai matemaatika'] || 0) / 60;
+      const estHours = (totalsBySubject['Eesti keel'] || 0) / 60;
+      const techHours = ((totalsBySubject['TÜ Python MOOC'] || 0) + (totalsBySubject['Küber / Linux'] || 0)) / 60;
+      const masteredCount = MATH_KURSUSED_15.filter(k => state.kursusStatus[k.id] === 'mastered').length;
+
+      // KPIs
+      document.getElementById('lbl-st-days').textContent = isEt ? 'Õpitud päevad' : 'Days Studied';
+      document.getElementById('st-total-days').textContent = String(activeDays);
+      document.getElementById('st-streak-sub').textContent = isEt ? `Aktiivne seeria: ${currentStreak} päeva` : `Active streak: ${currentStreak} days`;
+
+      document.getElementById('lbl-st-hours').textContent = isEt ? 'Kogutunnid' : 'Total Hours';
+      document.getElementById('st-total-hours').textContent = `${totalHours.toFixed(1)}h`;
+      document.getElementById('st-math-est-sub').textContent = isEt
+        ? `Mata ${mathHours.toFixed(1)}h · Eesti ${estHours.toFixed(1)}h`
+        : `Math ${mathHours.toFixed(1)}h · Est ${estHours.toFixed(1)}h`;
+      document.getElementById('st-courses-done').textContent = `${masteredCount} / 15`;
+      document.getElementById('st-courses-sub').textContent = isEt ? 'Kursust omandatud (K1–K15)' : 'Courses mastered (K1–K15)';
+
+      document.getElementById('lbl-st-tech').textContent = isEt ? 'Kood & Küber' : 'Code & Cyber';
+      document.getElementById('st-tech-hours').textContent = `${techHours.toFixed(1)}h`;
+      document.getElementById('st-sessions-sub').textContent = isEt ? `${state.studyLogs.length} sessiooni logitud` : `${state.studyLogs.length} sessions logged`;
+
+      // Heatmap (42 days ending todayISO)
+      document.getElementById('lbl-hm-kicker').textContent = isEt ? 'ÜHTNE PÄEVADE JÄLGIJA' : 'UNIFIED DAYS TRACKER';
+      document.getElementById('lbl-hm-title').textContent = isEt ? 'Viimased 42 päeva (automaatne kuupäev)' : 'Last 42 Days (Live Calendar)';
+      document.getElementById('lbl-hm-desc').textContent = isEt
+        ? 'Tase põhineb päeva logitud minutitel: 0m (tühi), 1–30m (või märgitud päev), 31–90m, 91–180m ja 180+ min. Klõpsa ruudul, et päeva märkida.'
+        : 'Levels reflect daily logged minutes: 0m (empty), 1–30m (or marked day), 31–90m, 91–180m, and 180+ min. Click any cell to toggle.';
+      document.getElementById('btn-toggle-today-hm').textContent = daySet.has(todayISO)
+        ? (isEt ? `Täna (${todayISO}) ✓` : `Today (${todayISO}) ✓`)
+        : (isEt ? `+ Märgi täna (${todayISO})` : `+ Mark Today (${todayISO})`);
+      document.getElementById('lbl-less').textContent = isEt ? 'Vähem' : 'Less';
+      document.getElementById('lbl-more').textContent = isEt ? 'Rohkem' : 'More';
+
+      const minutesByDay = {};
+      (state.studyLogs || []).forEach(l => {
+        minutesByDay[l.date] = (minutesByDay[l.date] || 0) + (Number(l.minutes) || 0);
+      });
+
+      const cells = [];
+      for (let offset = -41; offset <= 0; offset++) {
+        const dISO = addDaysISO(todayISO, offset);
+        const mins = minutesByDay[dISO] || 0;
+        const active = daySet.has(dISO);
+        const isToday = dISO === todayISO;
+        const isSel = dISO === selectedHeatmapDay;
+        let bgStyle = 'background-color: var(--bg-base);';
+        let levelLabel = '0 min';
+        if (active) {
+          if (mins > 180) {
+            bgStyle = 'background-color: var(--accent);';
+            levelLabel = `${mins} min (180+ min)`;
+          } else if (mins > 90) {
+            bgStyle = 'background-color: color-mix(in srgb, var(--accent) 82%, #1e293b);';
+            levelLabel = `${mins} min (91–180 min)`;
+          } else if (mins > 30) {
+            bgStyle = 'background-color: color-mix(in srgb, var(--accent) 62%, #1e293b);';
+            levelLabel = `${mins} min (31–90 min)`;
+          } else {
+            bgStyle = 'background-color: color-mix(in srgb, var(--accent) 42%, #1e293b);';
+            levelLabel = mins > 0 ? `${mins} min (1–30 min)` : (isEt ? 'Märgitud päev (1–30 min tase)' : 'Marked day (1–30 min tier)');
+          }
+        }
+        const dayNum = dISO.slice(8, 10);
+        cells.push(`
+          <button
+            type="button"
+            data-action="toggle-day"
+            data-date="${dISO}"
+            title="${dISO}: ${levelLabel}"
+            style="${bgStyle}"
+            class="h-8 rounded-lg border text-[10px] font-mono flex items-center justify-center transition cursor-pointer ${isToday ? 'border-emerald-400 ring-1 ring-emerald-400 font-bold text-white' : isSel ? 'border-white text-white' : 'border-slate-800 text-slate-300 hover:border-slate-500'}"
+          >${dayNum}</button>
+        `);
+      }
+      document.getElementById('days-heatmap-grid').innerHTML = cells.join('');
+
+      const selActive = daySet.has(selectedHeatmapDay);
+      const selMins = minutesByDay[selectedHeatmapDay] || 0;
+      document.getElementById('heatmap-selected-info').textContent = isEt
+        ? `Valitud: ${selectedHeatmapDay} — ${selActive ? `Õpitud (${selMins} min logitud)` : 'Märkimata'}`
+        : `Selected: ${selectedHeatmapDay} — ${selActive ? `Studied (${selMins} min logged)` : 'Not marked'}`;
+
+      // Hours per Subject Bars
+      document.getElementById('lbl-hr-kicker').textContent = isEt ? 'TUNNID AINETE LÕIKES' : 'HOURS BY SUBJECT';
+      document.getElementById('lbl-hr-title').textContent = isEt ? 'Õppemahu jaotus' : 'Study Time Distribution';
+      const maxSubMins = Math.max(60, ...Object.values(totalsBySubject));
+
+      document.getElementById('subject-hours-bars').innerHTML = STUDY_SUBJECTS.map(s => {
+        const mins = totalsBySubject[s.id] || 0;
+        const hrs = (mins / 60).toFixed(1);
+        const pct = Math.min(100, Math.round((mins / maxSubMins) * 100));
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="body-dyn">${isEt ? s.et : s.en}</span>
+              <span class="font-bold" style="color:${s.color}">${hrs}h (${mins}m)</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full overflow-hidden border border-slate-800" style="background-color: var(--bg-base);">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background-color:${s.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Last 7 Days Chart (ending todayISO)
+      document.getElementById('lbl-7d-title').textContent = isEt ? 'Viimased 7 päeva (minutid)' : 'Last 7 Days (Minutes)';
+      let last7TotalMins = 0;
+      const last7Days = [];
+      for (let i = -6; i <= 0; i++) {
+        const dISO = addDaysISO(todayISO, i);
+        const m = minutesByDay[dISO] || 0;
+        last7TotalMins += m;
+        last7Days.push({ dISO, m, label: dISO.slice(5) });
+      }
+      document.getElementById('stat-7d-hours').textContent = isEt
+        ? `${(last7TotalMins / 60).toFixed(1)}h / 7p`
+        : `${(last7TotalMins / 60).toFixed(1)}h / 7d`;
+      const max7d = Math.max(60, ...last7Days.map(x => x.m));
+
+      document.getElementById('last-7-days-chart').innerHTML = last7Days.map(item => {
+        const hPct = item.m > 0 ? Math.max(14, Math.round((item.m / max7d) * 100)) : 4;
+        const isToday = item.dISO === todayISO;
+        return `
+          <div class="flex flex-col items-center justify-end h-full gap-1">
+            <span class="text-[10px] font-mono text-muted-dyn">${item.m > 0 ? item.m + 'm' : ''}</span>
+            <div class="w-full rounded-t-md transition-all" style="height:${hPct}%; background:${item.m > 0 ? 'var(--accent-2)' : '#1e293b'};"></div>
+            <span class="text-[10px] font-mono ${isToday ? 'theme-accent-text font-bold' : 'text-muted-dyn'}">${item.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      // Stopwatch & Manual Logger Labels
+      document.getElementById('lbl-sw-kicker').textContent = isEt ? 'OTSE-STOPPER' : 'LIVE STOPWATCH';
+      document.getElementById('lbl-sw-title').textContent = isEt ? 'Mõõda ja salvesta sessioon' : 'Time & Save Study Session';
+      document.getElementById('timer-start-btn').textContent = isEt ? 'Start' : 'Start';
+      document.getElementById('timer-pause-btn').textContent = isEt ? 'Paus' : 'Pause';
+      document.getElementById('timer-reset-btn').textContent = isEt ? 'Nulli' : 'Reset';
+      document.getElementById('timer-save-btn').textContent = isEt ? 'Salvesta sessioon' : 'Save Session';
+      document.getElementById('timer-note-input').placeholder = isEt ? 'Teema või märge (nt K12 tuletis)...' : 'Topic or note (e.g. K12 derivatives)...';
+
+      const subOptions = STUDY_SUBJECTS.map(s => `<option value="${s.id}">${isEt ? s.et : s.en}</option>`).join('');
+      const swSel = document.getElementById('timer-subject-select');
+      const prevSw = swSel.value;
+      swSel.innerHTML = subOptions;
+      if (prevSw) swSel.value = prevSw;
+
+      const logSel = document.getElementById('log-subject');
+      const prevLog = logSel.value;
+      logSel.innerHTML = subOptions;
+      if (prevLog) logSel.value = prevLog;
+
+      document.getElementById('lbl-f-sub').textContent = isEt ? 'Aine / suund' : 'Subject';
+      document.getElementById('lbl-f-date').textContent = isEt ? 'Kuupäev' : 'Date';
+      document.getElementById('lbl-f-mins').textContent = isEt ? 'Kestus (minutid)' : 'Duration (minutes)';
+      document.getElementById('lbl-f-note').textContent = isEt ? 'Teema / märkus' : 'Topic / note';
+      document.getElementById('log-note').placeholder = isEt ? 'Nt 2023 eksami I osa + vigade logi' : 'e.g. 2023 exam Part I + error log';
+      document.getElementById('lbl-f-submit').textContent = isEt ? '+ Lisa sessioon' : '+ Add Session';
+
+      const dateInput = document.getElementById('log-date');
+      if (dateInput && !dateInput.value) dateInput.value = todayISO;
+
+      const histFilter = document.getElementById('history-subject-filter');
+      const prevHist = histFilter.value || 'ALL';
+      histFilter.innerHTML = `<option value="ALL">${isEt ? 'Kõik ained' : 'All subjects'}</option>` + subOptions;
+      histFilter.value = prevHist;
+
+      renderStudyLogs();
+      renderKursused15();
+      renderFreeStudyGuides();
+    }
+
+    function renderStudyLogs() {
+      const isEt = state.lang === 'et';
+      document.getElementById('lbl-hist-title').textContent = isEt ? 'Logitud õppesessioonid' : 'Logged Study Sessions';
+      const filterVal = document.getElementById('history-subject-filter').value || 'ALL';
+      const logs = filterVal === 'ALL'
+        ? state.studyLogs
+        : state.studyLogs.filter(l => l.subject === filterVal);
+
+      const container = document.getElementById('study-log-list');
+      if (!logs || logs.length === 0) {
+        container.innerHTML = `<div class="p-4 rounded-xl border border-slate-800 text-xs font-mono text-muted-dyn" style="background-color: var(--bg-base);">${isEt ? 'Ühtegi sessiooni pole veel logitud. Kasuta stopperit või lisa käsitsi vasakult.' : 'No sessions logged yet. Use the stopwatch or manual form on the left.'}</div>`;
+        return;
+      }
+
+      container.innerHTML = logs.map(l => {
+        const subObj = STUDY_SUBJECTS.find(s => s.id === l.subject);
+        const label = subObj ? (isEt ? subObj.et : subObj.en) : l.subject;
+        const color = subObj ? subObj.color : 'var(--accent-2)';
+        return `
+          <div class="p-3 rounded-xl border border-slate-800 flex items-start justify-between gap-2.5" style="background-color: var(--bg-base);">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-mono font-bold px-2 py-0.5 rounded border border-slate-700" style="color:${color}">${escapeHtml(label)}</span>
+                <span class="text-[11px] font-mono text-muted-dyn">${escapeHtml(l.date)}</span>
+                <span class="text-[11px] font-mono font-bold text-emerald-400">${l.minutes} min</span>
+              </div>
+              <p class="body-dyn text-xs sm:text-sm mt-1">${escapeHtml(l.note)}</p>
+            </div>
+            <button type="button" data-action="delete-log" data-id="${l.id}" title="${isEt ? 'Kustuta sessioon' : 'Delete session'}" class="text-xs font-mono text-muted-dyn hover:text-rose-400 px-1.5 py-0.5 cursor-pointer">✕</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderKursused15() {
+      const isEt = state.lang === 'et';
+      document.getElementById('lbl-k15-kicker').textContent = isEt ? 'LAI MATEMAATIKA · KURSUSED 1–15' : 'BROAD MATH · COURSES 1–15';
+      document.getElementById('lbl-k15-title').textContent = isEt ? 'Iseseisva lünkade parandamise kaart (K1–K15)' : 'Independent Gap-Patching Tracker (K1–K15)';
+
+      const filters = [
+        { id: 'ALL', en: 'All (15)', et: 'Kõik (15)' },
+        { id: 'todo', en: 'Not Started', et: 'Pole alustatud' },
+        { id: 'patching', en: 'Patching Gaps', et: 'Lüngad täitmisel' },
+        { id: 'mastered', en: 'Mastered', et: 'Valmis' }
+      ];
+      document.getElementById('kursus-filter-group').innerHTML = filters.map(f => {
+        const active = kursusFilter === f.id;
+        return `<button type="button" data-action="kursus-filter" data-filter="${f.id}" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer ${active ? 'theme-accent2-bg-soft theme-accent2-text font-bold' : 'theme-inner-box text-muted-dyn'}">${isEt ? f.et : f.en}</button>`;
+      }).join('');
+
+      const list = MATH_KURSUSED_15.filter(k => {
+        const st = state.kursusStatus[k.id] || 'todo';
+        return kursusFilter === 'ALL' || st === kursusFilter;
+      });
+
+      document.getElementById('kursused-15-grid').innerHTML = list.map(k => {
+        const st = state.kursusStatus[k.id] || 'todo';
+        const note = state.kursusNotes[k.id] || '';
+        const badgeClass = st === 'mastered'
+          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+          : st === 'patching'
+            ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+            : 'theme-header-btn text-muted-dyn';
+        const badgeText = st === 'mastered'
+          ? (isEt ? 'Valmis ✓' : 'Mastered ✓')
+          : st === 'patching'
+            ? (isEt ? 'Lüngad täitmisel' : 'Patching Gaps')
+            : (isEt ? 'Pole alustatud' : 'Not Started');
+
+        return `
+          <div class="theme-inner-box p-3 rounded-xl flex flex-col justify-between gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-mono font-bold theme-accent2-text">${k.code}</span>
+                <div class="heading-dyn text-xs sm:text-sm font-bold text-white">${isEt ? k.et : k.en}</div>
+              </div>
+              <button type="button" data-action="cycle-kursus" data-id="${k.id}" class="px-2 py-1 rounded-lg border text-[11px] font-mono font-semibold shrink-0 cursor-pointer ${badgeClass}">${badgeText}</button>
+            </div>
+            <input
+              type="text"
+              data-action="kursus-note"
+              data-id="${k.id}"
+              value="${escapeHtml(note)}"
+              placeholder="${isEt ? 'Lünk / valem / märkus...' : 'Blank topic / formula / note...'}"
+              class="glass-card w-full rounded-lg px-2.5 py-1 text-xs body-dyn outline-none"
+            />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderFreeStudyGuides() {
+      const isEt = state.lang === 'et';
+      document.getElementById('free-study-guide-cards').innerHTML = `
+        <article class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono uppercase theme-accent2-text font-bold">${isEt ? '100% TASUTA ISESEISEV ÕPE' : '100% FREE SELF-STUDY'}</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-slate-700 text-muted-dyn">120m + 150m</span>
+          </div>
+          <h3 class="heading-dyn text-lg font-bold text-white mt-1">${isEt ? 'Kuidas õppida laia matemaatikat tasuta' : 'How to Self-Study Lai matemaatika (100% Free)'}</h3>
+          <ol class="mt-3 space-y-2.5 text-xs sm:text-sm body-dyn">
+            <li><strong class="theme-accent2-text">1. ${isEt ? 'Tasuta tööriistad:' : 'Free Resource Stack:'}</strong> ${isEt ? 'Harno varasemad eksamitööd (2014–2026) + ametlikud hindamisjuhendid + valemileht, GeoGebra (funktsioonid, tuletised, vektorid, 3D-kehad) ja YouTube / Khan Academy teemavideod.' : 'Harno past exam archive (2014–2026) + official keys + valemileht, GeoGebra (visualizing functions, derivatives, vectors & 3D solids), and free topic explainers.'}</li>
+            <li><strong class="theme-accent2-text">2. ${isEt ? '3-käiguline eksamimeetod:' : '3-Pass Past Paper Method:'}</strong> ${isEt ? '(1) Ajastatult ilma abimaterjalideta + valemileht (I osa 120m / II osa 150m); (2) Avatud materjalidega katse vahele jäänud ülesannetel enne võtme vaatamist; (3) Samm-sammuline punktiarvestuse kontroll.' : '(1) Timed closed-notes + official valemileht (120m Part I / 150m Part II); (2) Open-book attempt on skipped items before viewing the key; (3) Step-by-step partial-credit key check.'}</li>
+            <li><strong class="theme-accent2-text">3. ${isEt ? '3-kategooria vigade logi:' : '3-Bucket Error Log:'}</strong> ${isEt ? 'Märgi iga viga kui [A] Teadmislünk, [B] Arvutus-/märgiviga või [C] Valesti loetud küsimus ja lahenda need 7 päeva hiljem uuesti.' : 'Tag mistakes as [A] Blank Concept, [B] Algebra/Sign Slip, or [C] Misread Question, and re-solve missed items 7 days later.'}</li>
+            <li><strong class="theme-accent2-text">4. ${isEt ? 'I osa punktikilp:' : 'Part I Point-Shield:'}</strong> ${isEt ? '42–48/50 punkti kindlustamine I osas tähendab, et juba 22–28/50 II osas annab kokku 70+ punkti.' : 'Locking 42–48/50 on Part I means ~22–28/50 on Part II already reaches 70+ points.'}</li>
+          </ol>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-mono uppercase theme-accent-text font-bold">40 LUGEMINE + 60 KIRJAND</span>
+            <span class="text-[11px] font-mono px-2 py-0.5 rounded border border-slate-700 text-muted-dyn">ÕS 2026</span>
+          </div>
+          <h3 class="heading-dyn text-lg font-bold text-white mt-1">${isEt ? 'Kuidas viia eesti keel kindlalt 65+ peale (tasuta)' : 'How to Self-Study Eesti keel Past 65+ (100% Free)'}</h3>
+          <ol class="mt-3 space-y-2.5 text-xs sm:text-sm body-dyn">
+            <li><strong class="theme-accent-text">1. ${isEt ? 'Tekstipõhine lugemisosa (40 p):' : 'Text-Grounded Lugemisosa (40 pts):'}</strong> ${isEt ? 'Ankurda iga vastus rangelt alusteksti ja võrdle sõnastust Harno ametlike vastusevõtmetega.' : 'Anchor every answer strictly in the source texts and compare phrasing against Harno official keys.'}</li>
+            <li><strong class="theme-accent-text">2. ${isEt ? '400-sõnalise kirjandi valem (60 p):' : '400-Word Kirjand Blueprint (60 pts):'}</strong> ${isEt ? 'Pealkiri + sissejuhatus (~65 sõna) + 3 sisulõiku (~95 sõna igaüks: Väide → Selgitus → Näide → Link) + kokkuvõte (~60 sõna); loe sõnad üle (≥400).' : 'Title + intro (~65w) + 3 body paragraphs (~95w each: Väide → Selgitus → Näide → Link) + conclusion (~60w); count words strictly (≥400).'}</li>
+            <li><strong class="theme-accent-text">3. ${isEt ? '6 teema näitepank:' : '6-Topic Example Bank:'}</strong> ${isEt ? 'Loe 2 arvamuslugu nädalas (ERR Arvamus, Postimees, Sirp) ja salvesta konkreetsed näited: AI/tehnoloogia, haridus, vaimne tervis, keskkond, meedia ja ühiskond.' : 'Read 2 opinion columns/week (ERR Arvamus, Postimees, Sirp) and save concrete examples for tech/AI, education, mental health, environment, media & society.'}</li>
+            <li><strong class="theme-accent-text">4. ${isEt ? 'Õpetaja tagasiside ja ÕS 2026:' : 'Teacher Feedback & ÕS 2026:'}</strong> ${isEt ? 'Lase PERG-i õpetajal hinnata 1 ajastatud kirjand iga 2 nädala tagant (riigieksamil vigu tööle ei märgita) ja harjuta EKI / ÕS 2026 kasutamist.' : 'Have your PERG teacher mark 1 timed essay every 2 weeks (national markers do not annotate scripts) and practice checking EKI / ÕS 2026.'}</li>
+          </ol>
+        </article>
+      `;
+    }
+
+    // =========================================================
+    // 11. TAB 03: EXAMS & GUARANTEES SIMULATOR + PERG CHECKLIST
+    // =========================================================
+    function renderUniSimulator() {
+      const isEt = state.lang === 'et';
+      const math = Number(document.getElementById('slider-math').value);
+      const est = Number(document.getElementById('slider-est').value);
+      const mooc = Number(document.getElementById('slider-mooc').value);
+      const akad = Number(document.getElementById('slider-akad').value);
+      const initTop5 = document.getElementById('toggle-init').checked;
+
+      document.getElementById('val-math').textContent = `${math} p`;
+      document.getElementById('val-est').textContent = `${est} p`;
+      document.getElementById('val-mooc').textContent = `${mooc}%`;
+      document.getElementById('val-akad').textContent = `${akad} p`;
+
+      document.getElementById('lbl-sim-kicker').textContent = isEt ? 'INTERAKTIIVNE LÄVENDI SIMULAATOR' : 'INTERACTIVE ADMISSION SIMULATOR';
+      document.getElementById('lbl-sim-title').textContent = isEt ? 'TalTech & Tartu Ülikooli garantiide kontroll' : 'TalTech & Tartu Ülikool Guarantee Checker';
+      document.getElementById('lbl-sim-hint').textContent = isEt ? 'Liiguta slaiderid oma sihtskooridele' : 'Move sliders to test target scores';
+      document.getElementById('lbl-sl-math').textContent = isEt ? 'Lai matemaatika' : 'Broad Math (Lai matemaatika)';
+      document.getElementById('lbl-sl-est').textContent = isEt ? 'Eesti keel (emakeelena)' : 'Estonian (Native)';
+      document.getElementById('lbl-sl-mooc').innerHTML = isEt
+        ? 'TÜ Python MOOC (<em>Tehnoloogia tarbijast loojaks</em>)'
+        : 'TÜ Python MOOC (<em>Tehnoloogia tarbijast loojaks</em>)';
+      document.getElementById('lbl-sl-akad').textContent = isEt ? 'TÜ Akadeemiline test' : 'TÜ Academic Test';
+      document.getElementById('lbl-init-toggle').textContent = isEt ? 'TalTech INIT 2027 Top 5' : 'TalTech INIT 2027 Top 5';
+      document.getElementById('lbl-init-sub').textContent = isEt ? '6.–7. märts 2027 erialavõistlus' : 'Mar 6–7, 2027 specialty test';
+
+      // TÜ Informaatika evaluation
+      const tuMoocLock = mooc >= 90 && math >= 55;
+      const tuAkadLock = akad >= 70;
+      const tuMathBonus = Math.min(100, math + 16);
+      const tuCompositeEst = Math.round(tuMathBonus * 0.6 + est * 0.4);
+      const tuScoreLock = tuCompositeEst >= 80;
+      const tuUnlocked = tuMoocLock || tuAkadLock || tuScoreLock;
+      const tuCompeting = tuCompositeEst >= 66;
+
+      // TalTech IAAB (min 45 math / 45 est)
+      const iaabEligible = (math >= 45 && est >= 45) || initTop5;
+      const iaabStrong = (math >= 65 && est >= 50) || initTop5;
+
+      // TalTech IAIB (min 65 math / 55 est; >=70 math or INIT top 5 guaranteed)
+      const iaibGuaranteed = (math >= 70 && est >= 55) || initTop5;
+      const iaibEligible = math >= 65 && est >= 55;
+
+      // TalTech IABB (backup)
+      const iabbEligible = (math >= 60 && est >= 55) || initTop5;
+
+      const cards = [
+        {
+          title: isEt ? 'Tartu Ülikool · Informaatika' : 'Tartu Ülikool · Computer Science (Informaatika)',
+          status: tuUnlocked
+            ? (isEt ? 'GARANTEERITUD KOHT ✓' : 'GUARANTEED SEAT ✓')
+            : tuCompeting
+              ? (isEt ? 'KONKURENTSIS (≥66)' : 'IN RANKING POOL (≥66)')
+              : (isEt ? 'LÄVENDIST ALLPOOL' : 'BELOW CUTOFF'),
+          ok: tuUnlocked,
+          warn: !tuUnlocked && tuCompeting,
+          detail: tuMoocLock
+            ? (isEt ? `Python MOOC ${mooc}% (≥90%) + ${math}p lai matemaatika (≥55p) lukustab koha.` : `Python MOOC ${mooc}% (≥90%) + ${math}p broad math (≥55p) locks admission.`)
+            : tuAkadLock
+              ? (isEt ? `Akadeemiline test ${akad}p (≥70p) tagab koha sõltumata eksamitest.` : `Academic test ${akad}p (≥70p) guarantees entry regardless of state exams.`)
+              : (isEt ? `Hinnanguline punktisumma ~${tuCompositeEst}p (+16p laia matemaatika boonus; 80p garanteerib).` : `Estimated composite ~${tuCompositeEst}p (+16p broad math bonus; 80p guarantees).`)
+        },
+        {
+          title: isEt ? 'TalTech · IT-süsteemide inseneeria (IAAB)' : 'TalTech · IT Systems Engineering (IAAB)',
+          status: iaabStrong
+            ? (isEt ? 'VÄGA TUGEV / LUKUS ✓' : 'VERY STRONG / LOCKED ✓')
+            : iaabEligible
+              ? (isEt ? 'KANDIDEERIMISKÕLBLIK (≥45/45)' : 'ELIGIBLE TO APPLY (≥45/45)')
+              : (isEt ? 'VAJAB ≥45 MATA & ≥45 EESTI' : 'NEEDS ≥45 MATH & ≥45 EST'),
+          ok: iaabStrong,
+          warn: !iaabStrong && iaabEligible,
+          detail: initTop5
+            ? (isEt ? 'INIT 2027 esiviisik annab otse sissepääsu.' : 'INIT 2027 Top 5 grants direct admission.')
+            : (isEt ? `Päeva- ja sessioonõpe (tasuta 30 EAP/sem). Min lävend 45p mata / 45p eesti keel.` : `Day & sessioonõpe (free at 30 EAP/sem). Min bar 45p math / 45p Estonian.`)
+        },
+        {
+          title: isEt ? 'TalTech · Informaatika ja tehisintellekt (IAIB)' : 'TalTech · Informatics & AI (IAIB)',
+          status: iaibGuaranteed
+            ? (isEt ? 'GARANTEERITUD KOHT ✓' : 'GUARANTEED SEAT ✓')
+            : iaibEligible
+              ? (isEt ? 'KONKURENTSIS (≥65/55)' : 'ELIGIBLE (≥65/55)')
+              : (isEt ? 'VAJAB ≥65 MATA & ≥55 EESTI' : 'NEEDS ≥65 MATH & ≥55 EST'),
+          ok: iaibGuaranteed,
+          warn: !iaibGuaranteed && iaibEligible,
+          detail: isEt
+            ? `Min 65p mata & 55p eesti keel; ≥70p lai matemaatika (või INIT Top 5) garanteerib koha.`
+            : `Min 65p math & 55p Estonian; ≥70p broad math (or INIT Top 5) guarantees a seat.`
+        },
+        {
+          title: isEt ? 'TalTech · Äriinfotehnoloogia (IABB varuplaan)' : 'TalTech · Business IT (IABB Backup)',
+          status: iabbEligible
+            ? (isEt ? 'KVALIFITSEERUB ✓' : 'QUALIFIES ✓')
+            : (isEt ? 'ALLA LÄVENDI' : 'BELOW THRESHOLD'),
+          ok: iabbEligible,
+          warn: false,
+          detail: isEt
+            ? `Varuplaan Tallinnas (kinnita 2027/28 täpne lävend 1. märtsil SAIS-is; <40 mata keelab 29.06 järelkatse).`
+            : `Tallinn backup (verify final 2027/28 cutoff Mar 1 in SAIS; <40 math bars Jun 29 retake).`
+        }
+      ];
+
+      document.getElementById('uni-simulator-results').innerHTML = cards.map(c => {
+        const badgeCls = c.ok
+          ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40'
+          : c.warn
+            ? 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+            : 'bg-rose-500/15 text-rose-400 border-rose-500/35';
+        return `
+          <div class="theme-inner-box p-4 rounded-xl flex flex-col justify-between gap-2">
+            <div>
+              <span class="inline-block text-[10px] font-mono font-bold px-2 py-0.5 rounded border ${badgeCls}">${c.status}</span>
+              <h4 class="heading-dyn text-sm font-bold text-white mt-2">${c.title}</h4>
+            </div>
+            <p class="text-xs body-dyn leading-relaxed">${c.detail}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Guarantees Table
+      document.getElementById('lbl-guarantees-table-title').textContent = isEt
+        ? '4 paralleelset sisseastumislukku (TalTech & Tartu Ülikool)'
+        : '4 Parallel Admission Locks (TalTech & Tartu Ülikool)';
+      document.getElementById('guarantees-table-head').innerHTML = `
+        <tr class="border-b border-slate-800 text-[11px] font-mono uppercase text-muted-dyn">
+          <th class="py-2.5 pr-3">${isEt ? 'Tee / Lukk' : 'Pathway / Lock'}</th>
+          <th class="py-2.5 px-3">${isEt ? 'Tingimus' : 'Requirement'}</th>
+          <th class="py-2.5 pl-3">${isEt ? 'Tähtaeg' : 'Deadline'}</th>
+        </tr>
+      `;
+      const gRows = [
+        {
+          p: isEt ? '1. TÜ Python MOOC („Tehnoloogia tarbijast loojaks”)' : '1. TÜ Python MOOC ("Tehnoloogia tarbijast loojaks")',
+          r: isEt ? '≥90% arvestustöö + ≥55p lai matemaatika → garanteeritud TÜ Informaatika (3 EAP)' : '≥90% final assessment + ≥55p broad math → guaranteed TÜ Computer Science (3 EAP)',
+          d: '25.01 – 11.04.2027'
+        },
+        {
+          p: isEt ? '2. TÜ Akadeemiline test' : '2. TÜ Academic Test (Akadeemiline test)',
+          r: isEt ? '≥70p loogika/andmetestil (60 min, 15–40 ülesannet) → garanteeritud TÜ Informaatika' : '≥70p on logic/data test (60m, 15–40 adaptive tasks) → guaranteed TÜ Computer Science',
+          d: isEt ? 'Reg 01.–10.03; test 03.04 / 17.04' : 'Reg 01–10 Mar; test 03 / 17 Apr'
+        },
+        {
+          p: '3. TalTech INIT 2027',
+          r: isEt ? 'Erialavõistluse Top 5 Tallinnas → otse sissepääs TalTech IT bakalaureusekavadele' : 'Top 5 on specialty test in Tallinn → direct entry to TalTech Estonian IT BSc programs',
+          d: '06.–07.03.2027'
+        },
+        {
+          p: isEt ? '4. Riigieksamite skoorid' : '4. State Exam Composite Scores',
+          r: isEt ? 'TalTech IAIB: ≥70p lai mata (+ ≥55p eesti); TÜ Informaatika: ≥80p (+16p mata boonus)' : 'TalTech IAIB: ≥70p broad math (+ ≥55p Est); TÜ Computer Science: ≥80p (+16p math bonus)',
+          d: isEt ? '12.04 Eesti · 19.05 Mata' : '12 Apr Est · 19 May Math'
+        }
+      ];
+      document.getElementById('guarantees-table-body').innerHTML = gRows.map(r => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold heading-dyn text-white">${r.p}</td>
+          <td class="py-2.5 px-3 body-dyn">${r.r}</td>
+          <td class="py-2.5 pl-3 font-mono text-xs theme-accent2-text whitespace-nowrap">${r.d}</td>
+        </tr>
+      `).join('');
+
+      // PERG Clearance Checklist
+      document.getElementById('lbl-perg-kicker').textContent = isEt ? 'PERG G3 LÕPETAMISE MIINIMUM' : 'PERG G3 CLEARANCE';
+      document.getElementById('lbl-perg-title').textContent = isEt ? '16h praktika & küpsuseksam' : '16h Volunteering & Küpsuseksam';
+      const pergItems = [
+        {
+          id: 'perg-16h',
+          en: '16h unpaid kogukonnapraktika + report before end of II trimester (Mar 8) — e.g. Toidupank, Astangu, or PERG matemaatika ABC.',
+          et: '16h tasustamata kogukonnapraktikat + aruanne enne II trimestri lõppu (8.03) — nt Toidupank, Astangu või PERG matemaatika ABC.'
+        },
+        {
+          id: 'perg-eis',
+          en: 'By Jan 20: Confirm EIS registration (Eesti keel, Lai matemaatika + Cambridge C2 certificate exemption for May 3 English).',
+          et: 'Hiljemalt 20.01: Kinnita EIS-is eksamid (eesti keel, lai matemaatika + Cambridge C2 vabastus 3.05 inglise keele eksamist).'
+        },
+        {
+          id: 'perg-kypsus',
+          en: 'May 28: Submit 10–12 min küpsuseksam slides; Jun 9/11/14 exam; Jun 20 graduation (uurimistöö already complete).',
+          et: '28.05: Esita 10–12 min küpsuseksami slaidid; 9./11./14.06 eksam; 20.06 aktus (uurimistöö juba tehtud).'
+        }
+      ];
+      document.getElementById('perg-clearance-list').innerHTML = pergItems.map(item => {
+        const ch = !!state.checked[item.id];
+        return `
+          <div class="theme-inner-box flex items-start gap-2.5 p-2.5 rounded-xl">
+            <input type="checkbox" id="${item.id}" data-action="toggle-check" data-id="${item.id}" ${ch ? 'checked' : ''} class="custom-checkbox mt-0.5" />
+            <label for="${item.id}" class="text-xs leading-snug cursor-pointer select-none ${ch ? 'line-through text-muted-dyn' : 'body-dyn'}">${isEt ? item.et : item.en}</label>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================
+    // 12. TAB 04: NOCTURNAL CAREER BRIDGE + TLS § 45 + AI AUDIT
+    // =========================================================
+    function updateTlsCalculator() {
+      const isEt = state.lang === 'et';
+      const base = Number(document.getElementById('calc-base').value);
+      const nightHrs = Number(document.getElementById('calc-night').value);
+      const holHrs = Number(document.getElementById('calc-holiday').value);
+
+      document.getElementById('calc-base-val').textContent = `€${base.toLocaleString()}`;
+      document.getElementById('calc-night-val').textContent = `${nightHrs} h`;
+      document.getElementById('calc-holiday-val').textContent = `${holHrs} h`;
+
+      const hourly = base / 168;
+      const nightBonus = hourly * 0.25 * nightHrs;
+      const holidayBonus = hourly * 1.0 * holHrs;
+      const total = Math.round(base + nightBonus + holidayBonus);
+      const lift = Math.round(nightBonus + holidayBonus);
+
+      document.getElementById('calc-total-gross').textContent = isEt ? `€${total.toLocaleString()} / kuu` : `€${total.toLocaleString()} / mo`;
+      document.getElementById('calc-bonus-lift').textContent = `+€${lift.toLocaleString()}`;
+    }
+
+    function renderCareerTab() {
+      const isEt = state.lang === 'et';
+
+      const stages = [
+        {
+          step: isEt ? '01 · DETS 2026 – AUG 2027' : '01 · DEC 2026 – AUG 2027',
+          title: isEt ? 'Nullist baasoskusteni (piiratud ajaga)' : 'Zero-to-Baseline (Time-Capped)',
+          desc: isEt
+            ? 'TÜ tasuta Pythoni MOOC („Tehnoloogia tarbijast loojaks”, 3 EAP) + TryHackMe Pre-Security (7 moodulit, 31 laborit) ning suvel OverTheWire Bandit (SSH/Linux käsurida).'
+            : 'TÜ free Python MOOC ("Tehnoloogia tarbijast loojaks", 3 EAP) + TryHackMe Pre-Security (7 modules, 31 labs) and summer OverTheWire Bandit (SSH/Linux CLI).'
+        },
+        {
+          step: isEt ? '02 · 2. ÕPPEAASTA / SUVI 2028+' : '02 · YEAR 2 / SUMMER 2028+',
+          title: isEt ? 'Tallinna 24/7 vahetuste sild (SOC / NOC)' : 'Tallinn 24/7 Shift Bridge (SOC / NOC)',
+          desc: isEt
+            ? 'Kasuta eelist, mida enamik tudengeid ei taha: 15:00–23:00 või öised SOC/NOC/monitooringu vahetused (nt RIKS, RIA/CERT-EE, pilve- ja MSP-tiimid) + TLS § 45 1.25× öölisa.'
+            : 'Exploit what most students avoid: 15:00–23:00 or overnight SOC/NOC/monitoring shifts in Tallinn (RIKS, RIA/CERT-EE, cloud/MSP ops) + TLS § 45 1.25× night multiplier.'
+        },
+        {
+          step: isEt ? '03 · 3.+ AASTA / PÄRAST LÕPETAMIST' : '03 · YEAR 3+ / POST-GRADUATION',
+          title: isEt ? 'USA ajavööndi kaugtöö & OÜ lepingud' : 'US-Timezone Arbitrage & OÜ Contracting',
+          desc: isEt
+            ? '1,5–2a tootmiskogemusega liigu USA ettevõtete kauginseneri/turberolli (16:00–00:00 või 19:00–03:00 EET) või Eesti OÜ B2B lepingutele—ideaalne 17:00–10:00 ärkveloleku rütm.'
+            : 'With 1.5–2 yrs production experience, pivot to US remote engineering/security roles (16:00–00:00 or 19:00–03:00 EET) or Estonian OÜ B2B contracts—fitting a 17:00–10:00 awake lifestyle.'
+        }
+      ];
+
+      document.getElementById('career-stages-grid').innerHTML = stages.map((st, idx) => `
+        <article class="glass-card rounded-2xl p-5 border-t-4" style="border-top-color:${idx === 0 ? 'var(--accent-3)' : idx === 1 ? 'var(--accent-2)' : 'var(--accent)'};">
+          <div class="text-[11px] font-mono font-bold theme-accent2-text">${st.step}</div>
+          <h3 class="heading-dyn text-base sm:text-lg font-bold text-white mt-1">${st.title}</h3>
+          <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${st.desc}</p>
+        </article>
+      `).join('');
+
+      document.getElementById('lbl-sal-kicker').textContent = isEt ? 'EESTI PALGAVÕRDLUS (OSKA / RIIGI IT)' : 'ESTONIAN SALARY BENCHMARKS';
+      document.getElementById('lbl-sal-title').textContent = isEt ? 'Miks sihtida inseneeriat ja küberturvet, mitte Tier-1 tuge' : 'Why Target Engineering & Cyber Over Tier-1 Support';
+
+      const bars = [
+        { label: isEt ? 'Kasutajatugi / Tier-1 (OSKA mediaan — väldi pikaajaliselt)' : 'User Support / Tier-1 (OSKA median — avoid long-term)', val: 2467, color: '#64748b' },
+        { label: isEt ? 'Riigi IT-majade keskmine brutopalk' : 'State IT Houses Average Gross', val: 3481, color: 'var(--accent-3)' },
+        { label: isEt ? 'Küberturbe spetsialist (OSKA mediaan)' : 'Cybersecurity Specialist (OSKA median)', val: 4106, color: 'var(--accent-2)' },
+        { label: isEt ? 'Tarkvaraarendaja / insener (OSKA mediaan)' : 'Software Developer / Engineer (OSKA median)', val: 4261, color: 'var(--accent)' }
+      ];
+
+      document.getElementById('salary-bars-container').innerHTML = bars.map(b => {
+        const pct = Math.min(100, Math.round((b.val / 4800) * 100));
+        return `
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <span class="body-dyn">${b.label}</span>
+              <span class="font-bold" style="color:${b.color}">€${b.val.toLocaleString()}/${isEt ? 'kuu' : 'mo'}</span>
+            </div>
+            <div class="theme-inner-box w-full h-2.5 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background-color:${b.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('lbl-tls-title').textContent = isEt ? 'Öötöö ja riigipühade palgakalkulaator' : 'Night & Holiday Shift Pay Calculator';
+      document.getElementById('lbl-tls-desc').textContent = isEt
+        ? 'TLS § 45: öötöö (22:00–06:00) maksab 1,25× tasu ja riigipühal töötamine 2,0× tasu.'
+        : 'TLS § 45: night hours (22:00–06:00) pay 1.25× wages and public holidays pay 2.0× wages.';
+      document.getElementById('lbl-tls-base').textContent = isEt ? 'Põhipalk (bruto)' : 'Base Gross Salary';
+      document.getElementById('lbl-tls-night').textContent = isEt ? 'Öötunnid kuus (22:00–06:00, 1.25×)' : 'Night Hours / mo (22:00–06:00, 1.25×)';
+      document.getElementById('lbl-tls-hol').textContent = isEt ? 'Riigipüha tunnid kuus (2.0×)' : 'Public Holiday Hours / mo (2.0×)';
+      document.getElementById('lbl-tls-total-lbl').textContent = isEt ? 'Hinnanguline kuu bruto' : 'Estimated Monthly Gross';
+      document.getElementById('lbl-tls-lift-lbl').textContent = isEt ? 'Vahetuste lisatasu' : 'Shift Differential';
+      updateTlsCalculator();
+
+      document.getElementById('ai-audit-cards').innerHTML = `
+        <article class="glass-card rounded-2xl p-5 border-l-4 border-rose-500">
+          <span class="text-[11px] font-mono font-bold uppercase text-rose-400">${isEt ? 'AI AUTOMATISEERIB (VÄLDI KINNI JÄÄMIST)' : 'AI IS REPLACING (DO NOT GET STUCK)'}</span>
+          <h3 class="heading-dyn text-base sm:text-lg font-bold text-white mt-1">${isEt ? 'Lihtne koodikirjutamine & Tier-1 piletid' : 'Boilerplate Coding & Tier-1 Ticket Triage'}</h3>
+          <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${isEt
+            ? 'OSKA andmetel langes tarkvaraarendajate arv Eestis 2025. aastal ~6% ja andmeanalüütikute arv ~26%, sest AI-tööriistad kiirendavad rutiinset koodikirjutamist 20–40%. Pelgalt „kooditoksija” või paroolivahetaja rollid surutakse kokku.'
+            : 'OSKA data shows Estonian developer headcount dipped ~6% in 2025 and data analysts fell ~26% as AI assistants compress routine dev cycles by 20–40%. Pure "code typist" and basic Tier-1 ticket roles are shrinking.'}</p>
+        </article>
+        <article class="glass-card rounded-2xl p-5 border-l-4 border-emerald-500">
+          <span class="text-[11px] font-mono font-bold uppercase text-emerald-400">${isEt ? 'AI-KINDEL & KÕRGE PALGAGA' : 'AI-RESILIENT & HIGH-PAYING'}</span>
+          <h3 class="heading-dyn text-base sm:text-lg font-bold text-white mt-1">${isEt ? 'Süsteemiarhitektuur, pilv & küberturve' : 'Systems Architecture, Cloud & Cybersecurity'}</h3>
+          <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${isEt
+            ? 'ITL prognoosib, et 2027. aastaks kasutab 17% küberrünnakutest AI-d ning NIS2 nõuded kasvatavad turbe- ja taristuinseneride nõudlust. Inimesi on vaja kell 3 öösel tootmissüsteemide taastamiseks, AI-koodi auditeerimiseks ja intsidentide lahendamiseks.'
+            : 'ITL projects 17% of cyberattacks will leverage AI by 2027 alongside NIS2 compliance mandates. Humans remain essential at 3:00 AM for production crisis recovery, auditing AI-generated vulnerabilities, and incident response.'}</p>
+        </article>
+      `;
+    }
+
+    // =========================================================
+    // 13. TAB 05: WEEKLY PLANNER (START-DATE GATED, MOVE, DELETE)
+    // =========================================================
+    function renderWeeklyDayPickerGroup() {
+      const isEt = state.lang === 'et';
+      document.getElementById('weekly-day-picker-group').innerHTML = WEEKLY_DAYS.map(d => {
+        const active = selectedNewBlockDays.includes(d.id);
+        return `<button type="button" data-action="toggle-new-wk-day" data-day="${d.id}" class="px-2 py-1 rounded text-[11px] font-mono border cursor-pointer ${active ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-inner-box text-muted-dyn'}">${isEt ? d.et : d.en}</button>`;
+      }).join('');
+    }
+
+    function renderWeeklyTab() {
+      const isEt = state.lang === 'et';
+      const todayISO = getLocalTodayISO();
+      const activePhase = getActiveWeeklyPhase(todayISO);
+
+      const phaseSelect = document.getElementById('weekly-phase-select');
+      if (phaseSelect) {
+        const autoLabel = isEt ? 'Automaatne (tänane faas)' : 'Automatic (Current Phase)';
+        phaseSelect.innerHTML = `<option value="AUTO">${autoLabel}</option>` +
+          WEEKLY_PHASES.map(p => `<option value="${p.id}">${isEt ? p.et : p.en}</option>`).join('');
+        phaseSelect.value = state.weeklyPhaseOverride || 'AUTO';
+      }
+
+      document.getElementById('lbl-wk-kicker').textContent = isEt ? activePhase.et : activePhase.en;
+      document.getElementById('lbl-wk-title').textContent = isEt ? 'Dünaamiline nädala planeerija' : 'Dynamic Weekly Planner';
+      document.getElementById('lbl-wk-desc').textContent = isEt ? activePhase.descEt : activePhase.descEn;
+      document.getElementById('lbl-wk-done').textContent = isEt ? 'Tehtud sel nädalal: ' : 'Done this week: ';
+      document.getElementById('lbl-restore-phase-wk').textContent = isEt ? '↺ Taasta faasi blokid' : '↺ Restore Phase Blocks';
+      document.getElementById('lbl-reset-week').textContent = isEt ? 'Nulli nädala linnukesed' : 'Reset Weekly Checks';
+      document.getElementById('lbl-hide-unstarted').textContent = isEt ? 'Peida veel algamata asjad' : 'Hide not-yet-started items';
+      document.getElementById('hide-unstarted-weekly').checked = !!state.hideUnstartedWeekly;
+
+      document.getElementById('lbl-pick-days').textContent = isEt ? 'Vali päevad' : 'Choose days';
+      document.getElementById('lbl-wk-cat-field').textContent = isEt ? 'Kategooria' : 'Category';
+      document.getElementById('lbl-wk-start-field').textContent = isEt ? 'Alguskuupäev' : 'Start date';
+      document.getElementById('lbl-wk-task-field').textContent = isEt ? 'Tegevus' : 'Task';
+      document.getElementById('weekly-task-input').placeholder = isEt ? 'Uus nädalablokk...' : 'New weekly block...';
+      document.getElementById('lbl-add-week-btn').textContent = isEt ? '+ Lisa' : '+ Add';
+
+      const startInput = document.getElementById('weekly-start-input');
+      if (startInput && !startInput.value) startInput.value = todayISO;
+
+      const catSelect = document.getElementById('weekly-cat-select');
+      const prevCat = catSelect.value || 'MATH';
+      catSelect.innerHTML = Object.entries(WEEKLY_CATS).map(([k, v]) => `<option value="${k}">${isEt ? v.et : v.en}</option>`).join('');
+      catSelect.value = prevCat;
+
+      renderWeeklyDayPickerGroup();
+
+      const catFilters = [
+        { id: 'ALL', label: isEt ? 'Kõik' : 'All' },
+        ...Object.entries(WEEKLY_CATS).map(([k, v]) => ({ id: k, label: isEt ? v.et : v.en }))
+      ];
+      document.getElementById('weekly-category-filters').innerHTML = catFilters.map(f => {
+        const active = weeklyCatFilter === f.id;
+        return `<button type="button" data-action="wk-cat-filter" data-cat="${f.id}" class="px-2.5 py-1 rounded-lg text-xs font-mono border cursor-pointer ${active ? 'theme-accent-bg-soft theme-accent-text font-bold' : 'theme-inner-box text-muted-dyn'}">${f.label}</button>`;
+      }).join('');
+
+      const deletedSet = new Set(state.weeklyDeletedIds || []);
+      const combinedBlocks = [
+        ...activePhase.blocks.map(b => ({
+          ...b,
+          day: state.weeklyDayOverrides[b.id] || b.day,
+          label: isEt ? b.et : b.en,
+          isCustom: false
+        })),
+        ...(state.weeklyCustomBlocks || []).map(b => ({
+          ...b,
+          day: state.weeklyDayOverrides[b.id] || b.day,
+          label: b.text,
+          isCustom: true
+        }))
+      ];
+
+      const activeBlocks = combinedBlocks.filter(b => !deletedSet.has(b.id));
+
+      const visibleBlocks = activeBlocks.filter(b => {
+        if (weeklyCatFilter !== 'ALL' && b.cat !== weeklyCatFilter) return false;
+        if (state.hideUnstartedWeekly && b.startDate && b.startDate > todayISO) return false;
+        return true;
+      });
+
+      const checkedCount = visibleBlocks.filter(b => state.weeklyChecked[b.id]).length;
+      document.getElementById('weekly-progress-text').textContent = `${checkedCount} / ${visibleBlocks.length}`;
+
+      // Highlight current weekday
+      const jsDay = new Date().getDay(); // 0=Sun, 1=Mon...
+      const todayDayCode = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'][jsDay];
+
+      document.getElementById('weekly-days-grid').innerHTML = WEEKLY_DAYS.map(d => {
+        const dayBlocks = visibleBlocks.filter(b => b.day === d.id);
+        const isTodayCol = d.id === todayDayCode;
+        return `
+          <div class="glass-card rounded-2xl p-3.5 flex flex-col gap-2.5 ${isTodayCol ? 'current-month-ring' : ''}">
+            <div class="flex items-center justify-between pb-2 border-b" style="border-color: var(--border-card);">
+              <span class="heading-dyn text-sm font-extrabold text-white">${isEt ? d.fullEt : d.fullEn} ${isTodayCol ? '•' : ''}</span>
+              <span class="text-[10px] font-mono text-muted-dyn">${isEt ? d.et : d.en}</span>
+            </div>
+            ${dayBlocks.length === 0
+              ? `<div class="text-xs font-mono text-muted-dyn py-2">—</div>`
+              : dayBlocks.map(b => {
+                  const catInfo = WEEKLY_CATS[b.cat] || WEEKLY_CATS.MATH;
+                  const ch = !!state.weeklyChecked[b.id];
+                  return `
+                    <div class="theme-inner-box p-2.5 rounded-xl space-y-2">
+                      <div class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded border" style="color:${catInfo.color}; border-color: var(--border-card);">${isEt ? catInfo.et : catInfo.en}</span>
+                        <span class="text-[10px] font-mono text-muted-dyn">${b.startDate || ''}</span>
+                      </div>
+                      <div class="flex items-start gap-2">
+                        <input type="checkbox" id="wchk-${b.id}" data-action="toggle-wk-check" data-id="${b.id}" ${ch ? 'checked' : ''} class="custom-checkbox mt-0.5" />
+                        <label for="wchk-${b.id}" class="text-xs leading-snug cursor-pointer select-none ${ch ? 'line-through text-muted-dyn' : 'body-dyn'}">${escapeHtml(b.label)}</label>
+                      </div>
+                      <div class="flex items-center justify-between gap-1 pt-1 border-t" style="border-color: var(--border-card);">
+                        <select data-action="move-wk-day" data-id="${b.id}" aria-label="${isEt ? 'Liiguta päeva' : 'Move day'}" class="glass-card rounded px-1.5 py-0.5 text-[10px] font-mono body-dyn outline-none">
+                          ${WEEKLY_DAYS.map(opt => `<option value="${opt.id}" ${opt.id === b.day ? 'selected' : ''}>→ ${isEt ? opt.fullEt : opt.fullEn}</option>`).join('')}
+                        </select>
+                        <button type="button" data-action="delete-wk-block" data-id="${b.id}" title="${isEt ? 'Peida / arhiveeri' : 'Hide / archive'}" class="text-[11px] font-mono text-muted-dyn hover:text-rose-400 px-1 cursor-pointer">✕</button>
+                      </div>
+                    </div>
+                  `;
+                }).join('')
+            }
+          </div>
+        `;
+      }).join('');
+
+      // Render Archived / Deleted Weekly Blocks Drawer (Nothing is gone forever)
+      const allKnownBlocks = [
+        ...WEEKLY_PHASES.flatMap(p => p.blocks.map(b => ({
+          ...b,
+          day: state.weeklyDayOverrides[b.id] || b.day,
+          label: isEt ? b.et : b.en,
+          isCustom: false
+        }))),
+        ...(state.weeklyCustomBlocks || []).map(b => ({
+          ...b,
+          day: state.weeklyDayOverrides[b.id] || b.day,
+          label: b.text,
+          isCustom: true
+        }))
+      ];
+      const archivedBlocks = allKnownBlocks.filter(b => deletedSet.has(b.id));
+      const archiveContainer = document.getElementById('weekly-archive-box');
+      if (archiveContainer) {
+        if (archivedBlocks.length === 0) {
+          archiveContainer.innerHTML = '';
+        } else {
+          archiveContainer.innerHTML = `
+            <details class="glass-card rounded-2xl p-4">
+              <summary class="cursor-pointer select-none flex items-center justify-between text-xs font-mono font-bold text-muted-dyn hover:text-white">
+                <span>${isEt ? `📦 Arhiveeritud / peidetud nädalablokid (${archivedBlocks.length}) — klõpsa, et taastada` : `📦 Archived / Hidden Weekly Blocks (${archivedBlocks.length}) — click to restore`}</span>
+                <span class="theme-accent2-text">${isEt ? 'Näita / Peida' : 'Show / Hide'}</span>
+              </summary>
+              <div class="mt-3 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-2.5">
+                ${archivedBlocks.map(ab => {
+                  const catInfo = WEEKLY_CATS[ab.cat] || WEEKLY_CATS.MATH;
+                  const dayObj = WEEKLY_DAYS.find(d => d.id === ab.day) || WEEKLY_DAYS[0];
+                  return `
+                    <div class="theme-inner-box p-2.5 rounded-xl flex items-center justify-between gap-2">
+                      <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 text-[10px] font-mono">
+                          <span style="color:${catInfo.color}">${isEt ? catInfo.et : catInfo.en}</span>
+                          <span class="text-muted-dyn">· ${isEt ? dayObj.fullEt : dayObj.fullEn}</span>
+                        </div>
+                        <div class="text-xs body-dyn truncate mt-0.5">${escapeHtml(ab.label)}</div>
+                      </div>
+                      <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" data-action="restore-wk-block" data-id="${ab.id}" class="px-2 py-1 rounded-lg border theme-accent2-bg-soft theme-accent2-text text-[11px] font-mono font-bold hover:brightness-110 cursor-pointer">
+                          ${isEt ? '↺ Taasta' : '↺ Restore'}
+                        </button>
+                        ${ab.isCustom ? `<button type="button" data-action="purge-wk-block" data-id="${ab.id}" title="${isEt ? 'Kustuta lõplikult' : 'Delete permanently'}" class="px-1.5 py-1 rounded-lg theme-header-btn text-[11px] font-mono text-rose-400 cursor-pointer">✕</button>` : ''}
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </details>
+          `;
+        }
+      }
+    }
+
+    // =========================================================
+    // 14. TAB 06: UNI & ADHD + MASTER KEEP/DO LESS MATRIX
+    // =========================================================
+    function renderUniAdhdTab() {
+      const isEt = state.lang === 'et';
+
+      document.getElementById('uni-comparison-cards').innerHTML = `
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase theme-accent-text">${isEt ? 'PARIM AJAKAVA SOBIVUS' : 'BEST SCHEDULE FIT'}</span>
+              <span class="text-[11px] font-mono text-muted-dyn">TalTech · Tallinn</span>
+            </div>
+            <h3 class="heading-dyn text-lg font-bold text-white mt-1">${isEt ? 'IT-süsteemide inseneeria (IAAB)' : 'IT Systems Engineering (IAAB)'}</h3>
+            <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${isEt
+              ? 'Asendab 2027. aastal varasemad IT-süsteemide arenduse ja administreerimise kavad. Saadaval päeva- või sessioonõppes.'
+              : 'Replaces legacy IT-süsteemide arendus & administreerimine in 2027. Available in Day or Sessioonõpe.'}</p>
+            <ul class="mt-3 space-y-1.5 text-xs body-dyn">
+              <li>• <strong>${isEt ? 'Ebaregulaarse töö sobivus:' : 'Irregular Work Fit:'}</strong> ${isEt ? 'Sessioonõpe sobib hästi tööga Tallinnas 24/7 SOC/NOC/taristu tööandjate lähedal.' : 'Sessioonõpe pairs with work in Tallinn near 24/7 SOC/NOC/infra employers.'}</li>
+              <li>• <strong>${isEt ? 'Tasuta õppe reegel:' : 'Free Study Rule:'}</strong> ${isEt ? 'Tasuta 30 EAP/semestris nominaalkoormusega.' : 'Tuition-free at 30 EAP/semester nominal load.'}</li>
+              <li>• <strong>${isEt ? 'Sisseastumislävend:' : 'Entry Bar:'}</strong> ${isEt ? 'Min ≥45 lai matemaatika / ≥45 eesti keel; kandideeri otse valitud õppevormi ja kontrolli juulis tunniplaani.' : 'Min ≥45 Broad Math / ≥45 Est; apply directly to chosen study form & check July timetable.'}</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-mono theme-accent2-text">${isEt ? 'Parim: Linux, pilv, DevOps, 24/7 SecOps & Tallinna vahetused' : 'Best for: Linux, cloud, DevOps, 24/7 SecOps & Tallinn shifts'}</div>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase theme-accent2-text">${isEt ? 'PARIM TALLINNA DEV/AI SUUND' : 'BEST TALLINN DEV/AI FIT'}</span>
+              <span class="text-[11px] font-mono text-muted-dyn">TalTech · Tallinn</span>
+            </div>
+            <h3 class="heading-dyn text-lg font-bold text-white mt-1">${isEt ? 'Informaatika ja tehisintellekt (IAIB)' : 'Informatics & AI (IAIB)'}</h3>
+            <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${isEt
+              ? 'Tarkvara- ja AI-suuna lipulaev projektipõhiste ainete ja iganädalaste õpiõhtutega.'
+              : 'Flagship software & AI degree with project courses and weekly study evenings (õpiõhtud).'}</p>
+            <ul class="mt-3 space-y-1.5 text-xs body-dyn">
+              <li>• <strong>${isEt ? 'Stipendiumid:' : 'Scholarships:'}</strong> ${isEt ? 'IT-teaduskonna stipendiumid (€500–€3,500/a) + Tallinna tehnikasektori võrgustik.' : 'IT Faculty scholarships (€500–€3,500/yr) + Tallinn tech pipeline.'}</li>
+              <li>• <strong>${isEt ? 'Tasuta õppe reegel:' : 'Free Study Rule:'}</strong> ${isEt ? 'Tasuta 30 EAP/semestris kumulatiivse koormusega.' : 'Free at 30 EAP/semester cumulative load.'}</li>
+              <li>• <strong>${isEt ? 'Sisseastumislävend:' : 'Entry Bar:'}</strong> ${isEt ? 'Min ≥65 lai matemaatika & ≥55 eesti keel; ≥70 lai matemaatika (või INIT Top 5) garanteerib koha.' : 'Min ≥65 Broad Math & ≥55 Est; ≥70 Broad Math (or INIT Top 5) guarantees seat.'}</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-mono theme-accent-text">${isEt ? 'Parim: AI-põhine tarkvarainseneeria & USA-ajavööndi kaugtöö' : 'Best for: AI-native software engineering & US-overlap roles'}</div>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-mono font-bold uppercase text-emerald-400">${isEt ? 'ENIM VARAJASI GARANTIISID' : 'MOST EARLY GUARANTEES'}</span>
+              <span class="text-[11px] font-mono text-muted-dyn">Tartu Ülikool · Tartu</span>
+            </div>
+            <h3 class="heading-dyn text-lg font-bold text-white mt-1">${isEt ? 'Informaatika (BSc, 180 EAP)' : 'Computer Science / Informaatika (BSc, 180 EAP)'}</h3>
+            <p class="body-dyn text-xs sm:text-sm mt-2 leading-relaxed">${isEt
+              ? '185 tasuta õppekohta Tartus. Eesti tugevaim teoreetiline ja algoritmiline arvutiteaduse vundament.'
+              : '185 free seats in Tartu. Strongest theoretical & algorithmic CS foundation in Estonia.'}</p>
+            <ul class="mt-3 space-y-1.5 text-xs body-dyn">
+              <li>• <strong>${isEt ? 'Kevadised lukud:' : 'Spring Locks:'}</strong> ${isEt ? 'Python MOOC ≥90% + ≥55 lai mata VÕI Akadeemiline test ≥70 VÕI ≥80 punkti (+16 mata boonus).' : 'Python MOOC ≥90% + ≥55 Broad Math OR Akadeemiline test ≥70 OR ≥80 composite (+16 math bonus).'}</li>
+              <li>• <strong>${isEt ? 'Kompromiss:' : 'Trade-Off:'}</strong> ${isEt ? 'Päevane õpe Tartus; semestri sees vähem kohalikke Tallinna 24/7 vahetustega tööandjaid.' : 'Daytime Tartu program; fewer local 24/7 Tallinn shift employers during semesters.'}</li>
+            </ul>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-800/80 text-xs font-mono text-emerald-400">${isEt ? 'Parim: Kevadiste garantiide varajane lukustamine & sügav CS' : 'Best for: Locking spring guarantees early & pure CS depth'}</div>
+        </article>
+      `;
+
+      document.getElementById('official-accommodations-grid').innerHTML = `
+        <article class="glass-card rounded-2xl p-5">
+          <span class="text-[11px] font-mono font-bold uppercase theme-accent-text">${isEt ? 'AMETLIK TUGI · TALTECH' : 'OFFICIAL ACCOMMODATIONS · TALTECH'}</span>
+          <h3 class="heading-dyn text-base sm:text-lg font-bold text-white mt-1">${isEt ? 'TalTech: Erivajadusega üliõpilane' : 'TalTech: Student with Special Needs'}</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm body-dyn">
+            <li>• ${isEt ? 'Võta ühendust Monika Sutropiga (specialneeds@taltech.ee) kuni 30 päeva enne semestri algust. Kohapealsel nõustamisel sobib ka Terviseportaali väljavõte, kui perearsti tõend viibib.' : 'Contact Monika Sutrop (specialneeds@taltech.ee) up to 30 days before semester start. In-person counseling accepts Terviseportaal proof if a GP letter is delayed.'}</li>
+            <li>• ${isEt ? 'Sisaldab lisaaega eksamitel, sisseastumiskatsete kohandusi (vastuvott@taltech.ee) ja TalTech-i ATH-ga üliõpilaste tugigruppi.' : 'Includes extended exam time, entrance-exam adjustments (vastuvott@taltech.ee), and TalTech ADHD Student Support Group (ATH-ga üliõpilastele tugigrupp).'}</li>
+          </ul>
+        </article>
+
+        <article class="glass-card rounded-2xl p-5">
+          <span class="text-[11px] font-mono font-bold uppercase theme-accent2-text">${isEt ? 'AMETLIK TUGI · TARTU ÜLIKOOL' : 'OFFICIAL ACCOMMODATIONS · TARTU ÜLIKOOL'}</span>
+          <h3 class="heading-dyn text-base sm:text-lg font-bold text-white mt-1">Tartu Ülikool: Disability Counseling</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm body-dyn">
+            <li>• ${isEt ? 'Broneeri nõustamine lehel ut.ee/et/sisu/erivajadustega-uliopilaste-noustanine (vähemalt 10 tööpäeva enne sisseastumiseksameid).' : 'Book via ut.ee/et/sisu/erivajadustega-uliopilaste-noustanine (≥10 working days before entrance exams).'}</li>
+            <li>• ${isEt ? 'Ametlik kiri katab lisaaja eksamitel/testidel, sülearvuti kasutuse, paindlikkuse tähtaegades, kohalkäimises ja eksamiaegades ning alternatiivsed esitlusvormid.' : 'Official letter covers extended exam/test time, laptop use, deadline/attendance/exam flexibility, and alternative presentations.'}</li>
+          </ul>
+        </article>
+      `;
+
+      document.getElementById('lbl-adhd-kicker').textContent = isEt ? 'PRAKTILINE ATH & ÖÖRÜTMI SÜSTEEM' : 'PRACTICAL ADHD & NIGHT-OWL PLAYBOOK';
+      document.getElementById('lbl-adhd-title').textContent = isEt ? 'Kuidas hoida 30 EAP tasuta õpe ja eksamivorm ilma tahtejõudu läbi põletamata' : 'Protecting 30 EAP Free Study & Exam Performance Without Burnout';
+      document.getElementById('lbl-adhd-tag').textContent = isEt ? 'Süsteem > Tahtejõud' : 'Systems > Willpower';
+
+      const adhdTips = [
+        {
+          t: isEt ? '1. Ärkamisankur enne kriitilisi hommikuid' : '1. Wake-Time Anchor Before Key Mornings',
+          d: isEt ? 'Hoia kohustuslike laborite ja eksamite ümber ühtlast ärkamisankrut (ja hommikust päevavalgust), et ööpäev ei keerleks 36h ärkveloleku ja 17h REM-tagasilöögi tsüklisse.' : 'Keep a consistent wake anchor around mandatory labs/exams so your clock does not spin into 36h waking stretches and 17h REM-rebound crashes.'
+        },
+        {
+          t: isEt ? '2. 30 EAP reegli kaitse (tasuta õpe)' : '2. 30 EAP Rule Shield (Tuition-Free)',
+          d: isEt ? 'Ära võta 1. semestril üleliigseid valikaineid ega päevatööd—30 EAP/semestris hoiab õpingud tasuta ja väldib osakoormuse tasusid.' : 'Avoid extra electives or distracting daytime jobs in Semester 1—30 EAP/semester protects tuition-free status.'
+        },
+        {
+          t: isEt ? '3. Mikro-käivitus (10-minuti reegel)' : '3. Micro-Activation (10-Minute Rule)',
+          d: isEt ? 'Kui matemaatika või kirjand tekitab käivitustõrke, sea stopper 10 minutiks ja lahenda ainult 1 I osa ülesanne või 1 lõigu kava.' : 'When starting friction hits, set the stopwatch for 10 minutes and solve just 1 Part I problem or outline 1 essay paragraph.'
+        }
+      ];
+      document.getElementById('adhd-tips-grid').innerHTML = adhdTips.map(tip => `
+        <div class="theme-inner-box p-4 rounded-xl">
+          <h4 class="heading-dyn text-sm font-bold text-white">${tip.t}</h4>
+          <p class="body-dyn text-xs mt-1.5 leading-relaxed">${tip.d}</p>
+        </div>
+      `).join('');
+
+      document.getElementById('lbl-master-table-title').textContent = isEt ? 'Koondaudit: Jätka vs. Tee vähem' : 'Master Audit: Keep Doing vs. Do Less';
+      document.getElementById('master-table-head').innerHTML = `
+        <tr class="border-b border-slate-800 text-[11px] font-mono uppercase text-muted-dyn">
+          <th class="py-2.5 pr-3">${isEt ? 'Valdkond' : 'Area'}</th>
+          <th class="py-2.5 px-3 text-emerald-400">${isEt ? '✓ Jätka' : '✓ Keep Doing'}</th>
+          <th class="py-2.5 pl-3 text-rose-400">${isEt ? '✕ Tee vähem' : '✕ Do Less'}</th>
+        </tr>
+      `;
+      const mRows = [
+        {
+          a: isEt ? 'Eesti keel (emakeelena)' : 'Estonian (Emakeelena)',
+          k: isEt ? '400-sõnaline struktuur (Väide–Selgitus–Näide–Link), tekstipõhine lugemisosa, ÕS 2026 ja õpetaja tagasiside' : '400-word structure (Väide–Selgitus–Näide–Link), text-grounded lugemisosa, ÕS 2026 & teacher feedback',
+          l: isEt ? 'Passiivne lugemine ilma hinnatud kirjanditeta või üle 400 sõna piiri eksimine' : 'Passive reading without graded essays or missing the ≥400-word count'
+        },
+        {
+          a: isEt ? 'Lai matemaatika' : 'Broad Math (Lai)',
+          k: isEt ? 'Kursuste K1–K15 lünkade parandus, ajastatud I (120m) & II (150m) osa tööd, I osa punktikilp' : 'Course-by-course K1–K15 gap repair, timed Part I (120m) & II (150m) papers, Part I point-shield',
+          l: isEt ? 'Lahenduste passiivne vaatamine ilma valge paberita ja I osa aja kulutamine II osa raskeimale' : 'Passively reading solutions without blank-page solving or burning Part I time on hard Part II items'
+        },
+        {
+          a: isEt ? 'Ülikooli garantiid' : 'Uni Guarantees',
+          k: isEt ? 'TÜ Python MOOC (≥90%) + Akadeemiline test (≥70) + TalTech INIT 2027 (Top 5) + ≥65–70 mata' : 'TÜ Python MOOC (≥90%) + Akadeemiline test (≥70) + TalTech INIT 2027 (Top 5) + ≥65–70 math',
+          l: isEt ? 'Kõige panustamine ühele maikuu eksamipäevale või <40 mata (kaotab TalTech järelkatse õiguse)' : 'Gambling everything on May exams or <40 broad math (loses TalTech retake eligibility)'
+        },
+        {
+          a: isEt ? 'ATH & Karjäär' : 'ADHD & Career',
+          k: isEt ? 'TalTech/TÜ ATH tugi, 2. aastal 15:00–23:00 / 24/7 SOC/NOC (1.25× öölisa) → USA kaugtöö / OÜ' : 'TalTech/TÜ ADHD support, Year 2 15:00–23:00 / 24/7 SOC/NOC (1.25× night pay) → US remote / OÜ',
+          l: isEt ? 'Tier-1 kasutajatoe (€2,467 mediaan) sihtimine või 36h unetsüklid enne eksameid' : 'Aiming at Tier-1 support (€2,467 median) or 36h sleep spins before exams'
+        }
+      ];
+      document.getElementById('master-table-body').innerHTML = mRows.map(r => `
+        <tr>
+          <td class="py-2.5 pr-3 font-semibold heading-dyn text-white">${r.a}</td>
+          <td class="py-2.5 px-3 body-dyn">${r.k}</td>
+          <td class="py-2.5 pl-3 body-dyn">${r.l}</td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================
+    // 15. FULL TRANSLATION & TAB SWITCHING
+    // =========================================================
+    function switchTab(tabId) {
+      state.activeTab = tabId;
+      saveState();
+
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('hidden', p.id !== tabId);
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabId;
+        btn.className = `tab-btn flex items-center gap-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition border cursor-pointer ${
+          active
+            ? 'theme-accent-bg-soft theme-accent-text shadow-sm'
+            : 'theme-header-btn text-muted-dyn'
+        }`;
+      });
+    }
+
+    function applyFullTranslation() {
+      const isEt = state.lang === 'et';
+      document.documentElement.lang = isEt ? 'et' : 'en';
+      document.title = isEt ? '2027 Tehnika- ja Eksamikeskus' : '2027 Tech & Exam Command Center';
+      document.documentElement.lang = isEt ? 'et' : 'en';
+
+      document.getElementById('badge-profile').textContent = isEt ? 'PERG G3 · LAI MATEMAATIKA' : 'PERG G3 · BROAD MATH';
+      document.getElementById('badge-target').textContent = isEt ? 'TALTECH & TARTU ÜLIKOOL 2027' : 'TALTECH & TARTU ÜLIKOOL 2027';
+      document.getElementById('live-today-pill').textContent = isEt ? `Täna: ${getLocalTodayISO()}` : `Today: ${getLocalTodayISO()}`;
+      document.getElementById('main-dashboard-title').textContent = isEt
+        ? '2027 Tehnika- ja Eksamikeskus'
+        : '2027 Tech & Exam Command Center';
+
+      document.getElementById('lbl-top-study-days').textContent = isEt ? 'Õpitud päevad' : 'Studied Days';
+      document.getElementById('lbl-progress-top').textContent = isEt ? 'Kogu progress' : 'Overall Progress';
+      document.getElementById('lang-toggle-btn').textContent = isEt ? 'EST / ENG' : 'ENG / EST';
+      document.getElementById('color-panel-btn').textContent = isEt ? '🎨 Värvid & taust' : '🎨 Colors & Bg';
+      document.getElementById('export-btn').textContent = isEt ? 'Ekspordi JSON' : 'Export JSON';
+      document.getElementById('import-btn-label').textContent = isEt ? 'Impordi JSON' : 'Import JSON';
+      document.getElementById('reset-btn').textContent = isEt ? 'Nulli' : 'Reset';
+
+      document.getElementById('lbl-app-kicker').textContent = isEt ? 'KOHANDAMINE' : 'CUSTOMIZATION';
+      document.getElementById('lbl-app-title').textContent = isEt ? 'Tausta ja aktsentvärvide stuudio' : 'Background & Accent Color Studio';
+      document.getElementById('mode-dark-btn').textContent = isEt ? 'Tume režiim' : 'Dark Mode';
+      document.getElementById('mode-light-btn').textContent = isEt ? 'Hele režiim' : 'Light Mode';
+      document.getElementById('reset-theme-btn').textContent = isEt ? 'Taasta vaikevärvid' : 'Reset Defaults';
+      document.getElementById('lbl-bg-section').textContent = isEt ? 'Taustavärv ja muster' : 'Background Color & Texture';
+      document.getElementById('lbl-custom-bg-hex').textContent = isEt ? 'Kohandatud taustavärv' : 'Custom Background Hex';
+      document.getElementById('lbl-texture-mode').textContent = isEt ? 'Taustamuster' : 'Backdrop Texture';
+      document.getElementById('lbl-accent-section').textContent = isEt ? 'Aktsentvärvid' : 'Accent Colors';
+      document.getElementById('lbl-accent-1').textContent = isEt ? 'Põhiaktsent' : 'Primary';
+      document.getElementById('lbl-accent-2').textContent = isEt ? 'Teine aktsent' : 'Secondary';
+      document.getElementById('lbl-accent-3').textContent = isEt ? 'Kolmas aktsent' : 'Tertiary';
+
+      document.getElementById('nav-tab-monthly').textContent = isEt ? 'Kuuplaan' : 'Monthly Plan';
+      document.getElementById('nav-tab-study').textContent = isEt ? 'Õppejälgija' : 'Study Tracker';
+      document.getElementById('nav-tab-exams').textContent = isEt ? 'Eksamid & Garantiid' : 'Exams & Guarantees';
+      document.getElementById('nav-tab-career').textContent = isEt ? 'Öine karjäärisild' : 'Nocturnal Career';
+      document.getElementById('nav-tab-weekly').textContent = isEt ? 'Nädala plaan' : 'Weekly Planner';
+      document.getElementById('nav-tab-uni').textContent = isEt ? 'Ülikool & ATH' : 'Uni & ADHD';
+
+      applyTheme();
+      updateGlobalProgress();
+      renderMonthlyTab();
+      renderStudyTab();
+      renderUniSimulator();
+      renderCareerTab();
+      renderWeeklyTab();
+      renderUniAdhdTab();
+      switchTab(state.activeTab || 'tab-monthly');
+    }
+
+    // =========================================================
+    // 16. STATUS BANNER & JSON BACKUP
+    // =========================================================
+    function showStatusBanner(msg, withResetConfirm = false) {
+      const isEt = state.lang === 'et';
+      const banner = document.getElementById('status-banner');
+      document.getElementById('status-banner-msg').textContent = msg;
+      const actions = document.getElementById('status-banner-actions');
+      if (withResetConfirm) {
+        actions.innerHTML = `
+          <button type="button" data-action="confirm-reset-all" class="px-2.5 py-1 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 cursor-pointer">${isEt ? 'Jah, nulli kõik' : 'Yes, Reset All'}</button>
+          <button type="button" data-action="close-banner" class="px-2 py-1 rounded bg-slate-800 text-slate-300 cursor-pointer">${isEt ? 'Loobu' : 'Cancel'}</button>
+        `;
+      } else {
+        actions.innerHTML = `<button type="button" data-action="close-banner" class="px-2 py-1 rounded bg-slate-800 text-slate-300 cursor-pointer">✕</button>`;
+      }
+      banner.classList.remove('hidden');
+    }
+
+    function exportBackupJSON() {
+      const isEt = state.lang === 'et';
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `command_center_backup_${getLocalTodayISO()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showStatusBanner(isEt ? 'Varukoopia (JSON) alla laetud!' : 'JSON backup downloaded!');
+    }
+
+    // =========================================================
+    // 17. CLEAN DELEGATED EVENT LISTENERS (ZERO INLINE ONCLICK)
+    // =========================================================
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-action]');
+      if (!target) return;
+      const action = target.dataset.action;
+
+      if (action === 'switch-tab') {
+        switchTab(target.dataset.tab);
+      } else if (action === 'toggle-lang') {
+        state.lang = state.lang === 'et' ? 'en' : 'et';
+        saveState();
+        applyFullTranslation();
+      } else if (action === 'toggle-appearance') {
+        document.getElementById('appearance-panel').classList.toggle('hidden');
+      } else if (action === 'surface-mode') {
+        state.theme.mode = target.dataset.mode;
+        if (state.theme.mode === 'light' && state.theme.bgHex === '#090d14') {
+          state.theme.bgHex = '#f1f5f9';
+          state.theme.bgPresetId = 'daylight';
+        } else if (state.theme.mode === 'dark' && state.theme.bgHex === '#f1f5f9') {
+          state.theme.bgHex = '#090d14';
+          state.theme.bgPresetId = 'obsidian';
+        }
+        saveState();
+        applyTheme();
+      } else if (action === 'bg-preset') {
+        const p = BG_PRESETS.find(x => x.id === target.dataset.id);
+        if (p) {
+          state.theme.bgPresetId = p.id;
+          state.theme.bgHex = p.hex;
+          state.theme.mode = p.mode;
+          saveState();
+          applyTheme();
+        }
+      } else if (action === 'texture-preset') {
+        state.theme.texture = target.dataset.id;
+        saveState();
+        applyTheme();
+      } else if (action === 'accent-preset') {
+        const ap = ACCENT_PRESETS.find(x => x.id === target.dataset.id);
+        if (ap) {
+          state.theme.accentPresetId = ap.id;
+          state.theme.accent1 = ap.a1;
+          state.theme.accent2 = ap.a2;
+          state.theme.accent3 = ap.a3;
+          saveState();
+          applyTheme();
+        }
+      } else if (action === 'reset-theme') {
+        state.theme = createDefaultState().theme;
+        saveState();
+        applyTheme();
+      } else if (action === 'export-json') {
+        exportBackupJSON();
+      } else if (action === 'reset-all-prompt') {
+        const isEt = state.lang === 'et';
+        showStatusBanner(
+          isEt ? 'Kas oled kindel, et soovid kõik märked ja logid nullida?' : 'Reset all checkboxes, custom items, and study logs?',
+          true
+        );
+      } else if (action === 'confirm-reset-all') {
+        const keepLang = state.lang;
+        state = createDefaultState();
+        state.lang = keepLang;
+        saveState();
+        document.getElementById('status-banner').classList.add('hidden');
+        applyFullTranslation();
+      } else if (action === 'close-banner') {
+        document.getElementById('status-banner').classList.add('hidden');
+      } else if (action === 'toggle-today') {
+        toggleDateStudied(getLocalTodayISO());
+      } else if (action === 'toggle-day') {
+        toggleDateStudied(target.dataset.date);
+      } else if (action === 'guest-dec') {
+        state.guestLectures.done = Math.max(0, (Number(state.guestLectures.done) || 0) - 1);
+        saveState();
+        renderGuestLecturesBar();
+      } else if (action === 'guest-inc') {
+        const maxT = Math.max(1, Number(state.guestLectures.target) || 9);
+        state.guestLectures.done = Math.min(maxT, (Number(state.guestLectures.done) || 0) + 1);
+        saveState();
+        renderGuestLecturesBar();
+      } else if (action === 'month-phase') {
+        monthPhaseFilter = target.dataset.phase;
+        renderMonthlyTab();
+      } else if (action === 'jump-current-month') {
+        monthPhaseFilter = 'ALL';
+        renderMonthlyTab();
+        const card = document.getElementById(`month-card-${getCurrentActiveMonthCardId()}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (action === 'del-month-item') {
+        const mId = target.dataset.month;
+        const itemId = target.dataset.id;
+        if (state.monthCustomTasks[mId]) {
+          state.monthCustomTasks[mId] = state.monthCustomTasks[mId].filter(x => x.id !== itemId);
+          delete state.checked[itemId];
+          saveState();
+          updateGlobalProgress();
+          renderMonthlyTab();
+        }
+      } else if (action === 'timer-start') {
+        startStopwatch();
+      } else if (action === 'timer-pause') {
+        pauseStopwatch();
+      } else if (action === 'timer-reset') {
+        resetStopwatch();
+      } else if (action === 'timer-save') {
+        saveStopwatchSession();
+      } else if (action === 'delete-log') {
+        const logId = target.dataset.id;
+        state.studyLogs = state.studyLogs.filter(l => l.id !== logId);
+        saveState();
+        updateGlobalProgress();
+        renderStudyTab();
+      } else if (action === 'kursus-filter') {
+        kursusFilter = target.dataset.filter;
+        renderKursused15();
+      } else if (action === 'cycle-kursus') {
+        const kId = target.dataset.id;
+        const order = ['todo', 'patching', 'mastered'];
+        const cur = state.kursusStatus[kId] || 'todo';
+        state.kursusStatus[kId] = order[(order.indexOf(cur) + 1) % order.length];
+        saveState();
+        renderStudyTab();
+      } else if (action === 'wk-cat-filter') {
+        weeklyCatFilter = target.dataset.cat;
+        renderWeeklyTab();
+      } else if (action === 'toggle-new-wk-day') {
+        const dCode = target.dataset.day;
+        if (selectedNewBlockDays.includes(dCode)) {
+          if (selectedNewBlockDays.length > 1) {
+            selectedNewBlockDays = selectedNewBlockDays.filter(x => x !== dCode);
+          }
+        } else {
+          selectedNewBlockDays.push(dCode);
+        }
+        renderWeeklyDayPickerGroup();
+      } else if (action === 'delete-wk-block') {
+        const bId = target.dataset.id;
+        if (!state.weeklyDeletedIds.includes(bId)) {
+          state.weeklyDeletedIds.push(bId);
+        }
+        saveState();
+        renderWeeklyTab();
+        const isEt = state.lang === 'et';
+        const banner = document.getElementById('status-banner');
+        document.getElementById('status-banner-msg').textContent = isEt
+          ? 'Nädalablokk peidetud (leiad selle ka alt arhiivist).'
+          : 'Weekly block archived (you can restore it anytime below).';
+        document.getElementById('status-banner-actions').innerHTML = `
+          <button type="button" data-action="restore-wk-block" data-id="${bId}" class="px-2.5 py-1 rounded border theme-accent2-bg-soft theme-accent2-text cursor-pointer">${isEt ? '↺ Võta tagasi' : '↺ Undo'}</button>
+          <button type="button" data-action="close-banner" class="px-2 py-1 rounded bg-slate-800 text-slate-300 cursor-pointer">✕</button>
+        `;
+        banner.classList.remove('hidden');
+      } else if (action === 'restore-wk-block') {
+        const bId = target.dataset.id;
+        state.weeklyDeletedIds = (state.weeklyDeletedIds || []).filter(id => id !== bId);
+        saveState();
+        document.getElementById('status-banner').classList.add('hidden');
+        renderWeeklyTab();
+      } else if (action === 'purge-wk-block') {
+        const bId = target.dataset.id;
+        state.weeklyDeletedIds = (state.weeklyDeletedIds || []).filter(id => id !== bId);
+        state.weeklyCustomBlocks = (state.weeklyCustomBlocks || []).filter(b => b.id !== bId);
+        delete state.weeklyChecked[bId];
+        saveState();
+        renderWeeklyTab();
+      } else if (action === 'restore-phase-wk') {
+        const activePhase = getActiveWeeklyPhase(getLocalTodayISO());
+        const phaseIds = new Set(activePhase.blocks.map(b => b.id));
+        state.weeklyDeletedIds = (state.weeklyDeletedIds || []).filter(id => !phaseIds.has(id));
+        saveState();
+        renderWeeklyTab();
+      } else if (action === 'reset-weekly') {
+        state.weeklyChecked = {};
+        saveState();
+        renderWeeklyTab();
+      }
+    });
+
+    document.addEventListener('change', (e) => {
+      const target = e.target;
+      const action = target.dataset.action;
+
+      if (action === 'toggle-check') {
+        state.checked[target.dataset.id] = target.checked;
+        saveState();
+        updateGlobalProgress();
+        renderMonthlyTab();
+        renderUniSimulator();
+      } else if (action === 'toggle-hide-completed') {
+        hideCompletedMonthly = target.checked;
+        renderMonthlyTab();
+      } else if (action === 'guest-target') {
+        const val = Math.max(1, Math.min(30, Number(target.value) || 9));
+        state.guestLectures.target = val;
+        saveState();
+        renderGuestLecturesBar();
+      } else if (action === 'wk-phase-select') {
+        state.weeklyPhaseOverride = target.value;
+        saveState();
+        renderWeeklyTab();
+      } else if (action === 'toggle-hide-unstarted') {
+        state.hideUnstartedWeekly = target.checked;
+        saveState();
+        renderWeeklyTab();
+      } else if (action === 'toggle-wk-check') {
+        state.weeklyChecked[target.dataset.id] = target.checked;
+        saveState();
+        renderWeeklyTab();
+      } else if (action === 'move-wk-day') {
+        const id = target.dataset.id;
+        state.weeklyDayOverrides[id] = target.value;
+        saveState();
+        renderWeeklyTab();
+      } else if (target.id === 'history-subject-filter') {
+        renderStudyLogs();
+      } else if (target.id === 'toggle-init') {
+        renderUniSimulator();
+      } else if (target.id === 'import-json-input') {
+        const file = target.files && target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const isEt = state.lang === 'et';
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const base = createDefaultState();
+            state = {
+              ...base,
+              ...parsed,
+              lang: parsed.lang === 'en' ? 'en' : 'et',
+              theme: { ...base.theme, ...(parsed.theme || {}) },
+              checked: parsed.checked || {},
+              monthCustomTasks: parsed.monthCustomTasks || {},
+              studiedDays: Array.isArray(parsed.studiedDays) ? parsed.studiedDays : [],
+              studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+              kursusStatus: parsed.kursusStatus || {},
+              kursusNotes: parsed.kursusNotes || {},
+              guestLectures: {
+                done: Number(parsed.guestLectures?.done) || 0,
+                target: Math.max(1, Number(parsed.guestLectures?.target) || 9)
+              },
+              weeklyPhaseOverride: parsed.weeklyPhaseOverride || 'AUTO',
+              weeklyCustomBlocks: Array.isArray(parsed.weeklyCustomBlocks) ? parsed.weeklyCustomBlocks : [],
+              weeklyDeletedIds: Array.isArray(parsed.weeklyDeletedIds) ? parsed.weeklyDeletedIds : [],
+              weeklyDayOverrides: parsed.weeklyDayOverrides || {},
+              weeklyChecked: parsed.weeklyChecked || {},
+              hideUnstartedWeekly: parsed.hideUnstartedWeekly !== undefined ? !!parsed.hideUnstartedWeekly : true
+            };
+            saveState();
+            applyFullTranslation();
+            showStatusBanner(isEt ? 'Varukoopia (JSON) edukalt imporditud!' : 'JSON backup imported successfully!');
+          } catch (err) {
+            showStatusBanner(isEt ? 'Vigane JSON-fail. Kontrolli varukoopiat.' : 'Invalid JSON backup file.');
+          } finally {
+            target.value = '';
+          }
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      const target = e.target;
+      const action = target.dataset.action;
+
+      if (action === 'kursus-note') {
+        state.kursusNotes[target.dataset.id] = target.value;
+        saveState();
+      } else if (target.id === 'custom-bg-picker') {
+        state.theme.bgHex = target.value;
+        state.theme.bgPresetId = 'custom';
+        saveState();
+        applyTheme();
+      } else if (target.id === 'picker-accent-1') {
+        state.theme.accent1 = target.value;
+        state.theme.accentPresetId = 'custom';
+        saveState();
+        applyTheme();
+      } else if (target.id === 'picker-accent-2') {
+        state.theme.accent2 = target.value;
+        state.theme.accentPresetId = 'custom';
+        saveState();
+        applyTheme();
+      } else if (target.id === 'picker-accent-3') {
+        state.theme.accent3 = target.value;
+        state.theme.accentPresetId = 'custom';
+        saveState();
+        applyTheme();
+      } else if (['slider-math', 'slider-est', 'slider-mooc', 'slider-akad'].includes(target.id)) {
+        renderUniSimulator();
+      } else if (['calc-base', 'calc-night', 'calc-holiday'].includes(target.id)) {
+        updateTlsCalculator();
+      }
+    });
+
+    document.addEventListener('submit', (e) => {
+      const form = e.target;
+
+      if (form.id === 'weekly-add-form') {
+        e.preventDefault();
+        const cat = document.getElementById('weekly-cat-select').value || 'MATH';
+        const startDate = document.getElementById('weekly-start-input').value || getLocalTodayISO();
+        const taskInput = document.getElementById('weekly-task-input');
+        const text = (taskInput.value || '').trim();
+        if (!text) return;
+
+        const daysToAdd = selectedNewBlockDays.length > 0 ? selectedNewBlockDays : ['MON'];
+        daysToAdd.forEach((dayCode, idx) => {
+          state.weeklyCustomBlocks.push({
+            id: `wk-cust-${Date.now()}-${idx}-${dayCode}`,
+            day: dayCode,
+            cat,
+            startDate,
+            text
+          });
+        });
+
+        taskInput.value = '';
+        saveState();
+        renderWeeklyTab();
+      } else if (form.id === 'study-log-form') {
+        e.preventDefault();
+        const isEt = state.lang === 'et';
+        const subject = document.getElementById('log-subject').value || 'Lai matemaatika';
+        const date = document.getElementById('log-date').value || getLocalTodayISO();
+        const minutes = Math.max(1, Math.min(720, Number(document.getElementById('log-minutes').value) || 45));
+        const noteInput = document.getElementById('log-note');
+        const note = (noteInput.value || '').trim() || (isEt ? 'Õppesessioon' : 'Study session');
+
+        state.studyLogs.unshift({
+          id: `log-${Date.now()}`,
+          subject,
+          date,
+          minutes,
+          note
+        });
+        if (!state.studiedDays.includes(date)) {
+          state.studiedDays.push(date);
+        }
+
+        noteInput.value = '';
+        saveState();
+        updateGlobalProgress();
+        renderStudyTab();
+        showStatusBanner(isEt ? `Lisatud ${minutes} min (${subject})!` : `Added ${minutes} min (${subject})!`);
+      } else if (form.dataset.action === 'add-month-item-form') {
+        e.preventDefault();
+        const monthId = form.dataset.month;
+        const kind = form.elements.kind.value || 'task';
+        const text = (form.elements.text.value || '').trim();
+        if (!monthId || !text) return;
+
+        if (!state.monthCustomTasks[monthId]) {
+          state.monthCustomTasks[monthId] = [];
+        }
+        state.monthCustomTasks[monthId].push({
+          id: `mcust-${Date.now()}`,
+          kind,
+          text
+        });
+
+        form.elements.text.value = '';
+        saveState();
+        updateGlobalProgress();
+        renderMonthlyTab();
+      }
+    });
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', applyFullTranslation);
+    } else {
+      applyFullTranslation();
+    }
+  </script>
+</body>
+</html>
